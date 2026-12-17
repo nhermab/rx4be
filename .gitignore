@@ -19,3 +19,6 @@ Thumbs.db
 # Editor directories
 .vscode/
 .idea/
+
+# Raw unrenamed slide source folder
+new_images/
