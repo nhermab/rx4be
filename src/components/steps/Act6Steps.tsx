@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertOctagon,
   ArrowRightLeft,
@@ -14,6 +14,7 @@ import { useJourney } from '../../context/JourneyContext';
 import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { KneeCtVisual, OrbitXrayVisual } from '../visuals/MedicalVisuals';
+import { MriExplosionGag } from '../visuals/MriExplosionGag';
 
 export const Step12MobileCheckIn: React.FC = () => {
   const { state, triggerMessages, isTriggered, lang } = useJourney();
@@ -75,6 +76,11 @@ export const Step12MobileCheckIn: React.FC = () => {
 export const Step13SafetyCatch: React.FC = () => {
   const { state, updateClinical, triggerMessages, isTriggered, lang } = useJourney();
   const [mriBlockedWarning, setMriBlockedWarning] = useState(false);
+  const [mriKaboom, setMriKaboom] = useState(false);
+  const handleRewind = useCallback(() => {
+    setMriKaboom(false);
+    setMriBlockedWarning(true);
+  }, []);
 
   const swapped = isTriggered(13, 'orm_cancel_mri') && isTriggered(13, 'orm_new_ct');
 
@@ -86,6 +92,9 @@ export const Step13SafetyCatch: React.FC = () => {
 
   return (
     <div className="space-y-3 text-xs">
+      {mriKaboom && (
+        <MriExplosionGag lang={lang} patientName={formatPatientFullName(state.patient)} onRewind={handleRewind} />
+      )}
       {/* MRI Contraindication Alert */}
       <div
         className={`rounded-xl border-2 p-3.5 space-y-2 ${
@@ -144,10 +153,10 @@ export const Step13SafetyCatch: React.FC = () => {
           <button
             type="button"
             disabled={swapped}
-            onClick={() => setMriBlockedWarning(true)}
+            onClick={() => setMriKaboom(true)}
             className="px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 font-semibold disabled:opacity-40 cursor-pointer"
           >
-            Proceed with 3T MRI
+            {lang === 'nl' ? 'Negeer & start 3T MRI toch 😬' : 'Ignore & proceed with 3T MRI 😬'}
           </button>
 
           <button

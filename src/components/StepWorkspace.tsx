@@ -13,6 +13,7 @@ import { ACTS } from '../data/defaults';
 import { t } from '../data/i18n';
 import { useJourney } from '../context/JourneyContext';
 import { ContinuityValue } from './ContinuityValue';
+import { GagCorner } from './GagCorner';
 import { Step1Registration, Step2ConsultAndPhoto } from './steps/Act1Steps';
 import { Step3RxChallenge, Step4RxAcquire, Step5RadiologistReport } from './steps/Act2Steps';
 import { Step6Hospital2Spoed, Step7EdDiagnostics } from './steps/Act3Steps';
@@ -132,6 +133,9 @@ export const StepWorkspace: React.FC = () => {
 
         {/* Active Interactive Mock UI */}
         <div>{renderActiveStepUi()}</div>
+
+        {/* Comic relief along the sidelines */}
+        <GagCorner key={currentStep} step={currentStep} lang={lang} />
       </div>
 
       {/* Sticky Footer Controls */}

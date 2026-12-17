@@ -144,3 +144,192 @@
   transform-origin: center;
   animation: echoBeat 1.15s ease-in-out infinite;
 }
+
+/* ------------------------------------------------------------------ */
+/* Visual gags                                                         */
+/* ------------------------------------------------------------------ */
+
+@keyframes agonyShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-1.2px, 0.6px) rotate(-0.4deg); }
+  40% { transform: translate(1px, -0.8px) rotate(0.3deg); }
+  60% { transform: translate(-0.6px, 1px) rotate(0.2deg); }
+  80% { transform: translate(0.9px, 0.4px) rotate(-0.3deg); }
+}
+.agony-shake {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: agonyShake 0.35s linear infinite;
+}
+
+@keyframes tearDrip {
+  0% { transform: translateY(0); opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(32px); opacity: 0; }
+}
+.tear-drip {
+  transform-box: fill-box;
+  animation: tearDrip 1.6s ease-in infinite;
+}
+
+@keyframes screamPop {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.scream-pop {
+  animation: screamPop 0.5s steps(2) infinite;
+}
+
+@keyframes cameraFlash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+.camera-flash {
+  animation: cameraFlash 0.6s ease-out forwards;
+}
+
+@keyframes tissueThrob {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.035); }
+  30% { transform: scale(0.99); }
+}
+.tissue-throb {
+  transform-box: view-box;
+  transform-origin: 140px 85px;
+  animation: tissueThrob 0.9s ease-in-out infinite;
+}
+
+@keyframes smokeRise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0.5; }
+  100% { transform: translate(8px, -40px) scale(2.2); opacity: 0; }
+}
+.smoke-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smokeRise 2s ease-out infinite;
+}
+
+@keyframes valveFlap {
+  0%, 45%, 100% { opacity: 1; }
+  50%, 90% { opacity: 0.25; }
+}
+.valve-flap {
+  animation: valveFlap 1.15s steps(1) infinite;
+}
+
+/* MRI explosion gag */
+@keyframes mriSlideIn {
+  from { transform: translateX(0); }
+  to { transform: translateX(180px); }
+}
+.mri-slide {
+  animation: mriSlideIn 1.6s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+}
+
+@keyframes mriHeadShake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-3px, 1px) rotate(-6deg); }
+  50% { transform: translate(3px, -2px) rotate(5deg); }
+  75% { transform: translate(-2px, -1px) rotate(-4deg); }
+}
+.mri-head-shake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriHeadShake 0.12s linear infinite;
+}
+
+@keyframes mriHeadSwell {
+  from { transform: scale(1); }
+  to { transform: scale(1.35); }
+}
+.mri-head-swell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriHeadSwell 1.5s ease-in forwards;
+}
+
+@keyframes mriFieldPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.9; }
+}
+.mri-field {
+  animation: mriFieldPulse 0.35s ease-in-out infinite;
+}
+
+@keyframes mriBoom {
+  0% { transform: scale(0.1) rotate(0deg); opacity: 1; }
+  60% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(20deg); opacity: 0; }
+}
+.mri-boom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriBoom 1.1s ease-out forwards;
+}
+
+@keyframes mriFlash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.mri-flash {
+  animation: mriFlash 0.5s ease-out forwards;
+}
+
+@keyframes mriDebris {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0.9; }
+}
+.mri-debris {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriDebris 1.4s cubic-bezier(0.15, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes mriEyeRoll {
+  0% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(-120px, -110px) rotate(-400deg); }
+  75% { transform: translate(-230px, 60px) rotate(-760deg); }
+  88% { transform: translate(-270px, 40px) rotate(-860deg); }
+  100% { transform: translate(-320px, 60px) rotate(-1000deg); }
+}
+.mri-eye-roll {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriEyeRoll 2.6s cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
+}
+
+@keyframes mriSmoke {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.8; }
+  100% { transform: translateY(-60px) scale(2); opacity: 0; }
+}
+.mri-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mriSmoke 2.4s ease-out infinite;
+}
+
+@keyframes mriShakeScreen {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 5px); }
+  40% { transform: translate(7px, -6px); }
+  60% { transform: translate(-5px, -4px); }
+  80% { transform: translate(6px, 4px); }
+}
+.mri-screen-shake {
+  animation: mriShakeScreen 0.45s linear 2;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop-in {
+  animation: popIn 0.35s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agony-shake, .tear-drip, .scream-pop, .tissue-throb, .smoke-rise, .mri-head-shake, .mri-screen-shake {
+    animation: none;
+  }
+}

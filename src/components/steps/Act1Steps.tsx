@@ -13,7 +13,7 @@ import {
 import { useJourney } from '../../context/JourneyContext';
 import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
-import { EyePhotoVisual } from '../visuals/MedicalVisuals';
+import { DoctorLockScreen, EyePhotoVisual } from '../visuals/MedicalVisuals';
 
 export const Step1Registration: React.FC = () => {
   const {
@@ -359,6 +359,7 @@ export const Step2ConsultAndPhoto: React.FC = () => {
   const { state, triggerMessages, isTriggered, lang } = useJourney();
   const stowDone = isTriggered(2, 'stow_rs');
   const ormDone = isTriggered(2, 'orm_rx');
+  const [phoneUnlocked, setPhoneUnlocked] = useState(false);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -373,7 +374,11 @@ export const Step2ConsultAndPhoto: React.FC = () => {
             <span className="text-[10px] font-mono text-slate-500">DICOMweb STOW-RS</span>
           </div>
 
-          <EyePhotoVisual captured={stowDone} />
+          {phoneUnlocked || stowDone ? (
+            <EyePhotoVisual captured={stowDone} />
+          ) : (
+            <DoctorLockScreen doctor={state.staff.ophthalmologist} onUnlock={() => setPhoneUnlocked(true)} />
+          )}
 
           <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] space-y-1">
             <div className="flex justify-between">
@@ -391,7 +396,7 @@ export const Step2ConsultAndPhoto: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => triggerMessages(2, ['stow_rs'])}
+          onClick={() => (phoneUnlocked ? triggerMessages(2, ['stow_rs']) : setPhoneUnlocked(true))}
           className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
             stowDone
               ? 'bg-slate-900 border-slate-700 text-slate-400'
@@ -402,6 +407,10 @@ export const Step2ConsultAndPhoto: React.FC = () => {
             ? lang === 'nl'
               ? 'Oogfoto geüpload naar PACS (STOW-RS) ✓'
               : 'Photo Uploaded via STOW-RS ✓'
+            : !phoneUnlocked
+            ? lang === 'nl'
+              ? 'Ontgrendel smartphone van de arts 🔓'
+              : "Unlock the doctor's phone 🔓"
             : lang === 'nl'
             ? 'Neem Foto & Upload naar PACS (STOW-RS)'
             : 'Capture & Upload to PACS (STOW-RS)'}
