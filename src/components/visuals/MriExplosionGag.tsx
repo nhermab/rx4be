@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Language } from '../../types/journey';
+import { gagImageUrl } from './useOptionalImage';
 
 type Phase = 'slide' | 'pull' | 'boom' | 'report';
 
@@ -243,7 +244,15 @@ export const MriExplosionGag: React.FC<{
         {phase === 'boom' && <div className="absolute inset-0 bg-white mri-flash pointer-events-none" />}
 
         {phase === 'report' && (
-          <div className="m-3 mt-0 rounded-xl bg-slate-900/95 border border-rose-500/60 p-3 text-xs text-slate-200 space-y-1.5 pop-in">
+          <div className="m-3 mt-0 rounded-xl bg-slate-900/95 border border-rose-500/60 p-3 text-xs text-slate-200 space-y-1.5 pop-in flow-root">
+            <img
+              src={gagImageUrl('popup-mri-kaboom.webp')}
+              alt=""
+              className="float-right ml-3 mb-1 w-40 sm:w-56 rounded-lg border border-slate-700"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
             <div className="font-extrabold text-rose-300 text-sm">
               💥 {nl ? 'Incidentmelding — Never Event' : 'Incident Report — Never Event'}
             </div>

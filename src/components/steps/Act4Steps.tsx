@@ -9,6 +9,7 @@ import {
 import { useJourney } from '../../context/JourneyContext';
 import { ContinuityValue } from '../ContinuityValue';
 import { EndoscopicSurgeryVisual } from '../visuals/MedicalVisuals';
+import { GagPopup } from '../GagPopup';
 
 export const Step8DigitalOrChallenge: React.FC = () => {
   const { state, triggerMessages, isTriggered, lang, autoSolveSignal } = useJourney();
@@ -20,6 +21,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
   );
 
   const done = isTriggered(8, 'or_cstore');
+  const [orPopup, setOrPopup] = useState(false);
 
   useEffect(() => {
     if (autoSolveSignal.stepId === 8 && autoSolveSignal.nonce > 0) {
@@ -63,6 +65,27 @@ export const Step8DigitalOrChallenge: React.FC = () => {
           archived={done}
           codecLabel={codec === '1.2.840.10008.1.2.4.102' ? 'H.264 (1.2.4.102)' : 'Uncompressed RGB'}
         />
+        <button
+          type="button"
+          onClick={() => setOrPopup(true)}
+          className="w-full py-1.5 px-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-[11px] font-semibold cursor-pointer"
+        >
+          {lang === 'nl' ? '😱 Bekijk de ongefilterde OK-camera (op eigen risico)' : '😱 View the unfiltered OR camera (at your own risk)'}
+        </button>
+        {orPopup && (
+          <GagPopup
+            file="popup-or-nightmare.webp"
+            lang={lang}
+            warning={lang === 'nl' ? 'NIET KIJKEN NA HET ETEN' : 'DO NOT VIEW AFTER LUNCH'}
+            title={lang === 'nl' ? 'OK 4 · Ongefilterde camera' : 'OR 4 · Unfiltered camera'}
+            caption={
+              lang === 'nl'
+                ? 'Dit is waarom de PACS-archivering H.264 gebruikt: niemand wil dit in 4,2 GB ongecomprimeerd RGB.'
+                : 'This is why PACS archiving uses H.264: nobody wants this in 4.2 GB of uncompressed RGB.'
+            }
+            onClose={() => setOrPopup(false)}
+          />
+        )}
         <div
           className={`rounded-lg px-2.5 py-2 font-mono text-[11px] border ${
             done

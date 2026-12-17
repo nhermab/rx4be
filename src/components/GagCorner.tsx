@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Laugh } from 'lucide-react';
 import type { Language, LocalizedText } from '../types/journey';
 import { useOptionalImage } from './visuals/useOptionalImage';
+import { GagPopup } from './GagPopup';
 
 interface Gag {
   /** File name expected in /public/gags (see IMAGE_PROMPTS.md). */
@@ -137,13 +138,34 @@ export const GAGS: Record<number, Gag> = {
 export const GagCorner: React.FC<{ step: number; lang: Language }> = ({ step, lang }) => {
   const gag = GAGS[step];
   const image = useOptionalImage(gag?.file ?? 'none.webp');
+  const [open, setOpen] = useState(false);
   if (!gag) return null;
 
   return (
     <figure className="rounded-xl border border-dashed border-slate-700 bg-slate-950/60 p-2.5 flex items-center gap-3">
+      {open && image && (
+        <GagPopup
+          file={gag.file}
+          title={lang === 'nl' ? 'Ondertussen…' : 'Meanwhile…'}
+          caption={gag.caption[lang]}
+          lang={lang}
+          onClose={() => setOpen(false)}
+        />
+      )}
       <div className="shrink-0 w-28 h-20 sm:w-36 sm:h-24 rounded-lg overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 flex items-center justify-center">
         {image ? (
-          <img src={image} alt={gag.caption[lang]} className="w-full h-full object-cover" />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="w-full h-full cursor-zoom-in group"
+            aria-label={lang === 'nl' ? 'Vergroot afbeelding' : 'Enlarge image'}
+          >
+            <img
+              src={image}
+              alt={gag.caption[lang]}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+          </button>
         ) : (
           <div className="flex flex-wrap items-center justify-center gap-0.5 text-2xl leading-none px-1" aria-hidden>
             {gag.emoji.map((e, i) => (

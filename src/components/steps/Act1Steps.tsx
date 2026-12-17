@@ -14,6 +14,7 @@ import { useJourney } from '../../context/JourneyContext';
 import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { DoctorLockScreen, EyePhotoVisual } from '../visuals/MedicalVisuals';
+import { GagPopup } from '../GagPopup';
 
 export const Step1Registration: React.FC = () => {
   const {
@@ -360,9 +361,33 @@ export const Step2ConsultAndPhoto: React.FC = () => {
   const stowDone = isTriggered(2, 'stow_rs');
   const ormDone = isTriggered(2, 'orm_rx');
   const [phoneUnlocked, setPhoneUnlocked] = useState(false);
+  const [eyePopup, setEyePopup] = useState(false);
+
+  const handleCapture = () => {
+    if (!phoneUnlocked) {
+      setPhoneUnlocked(true);
+      return;
+    }
+    const firstShot = !stowDone;
+    triggerMessages(2, ['stow_rs']);
+    if (firstShot) setEyePopup(true);
+  };
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      {eyePopup && (
+        <GagPopup
+          file="popup-eye-agony.webp"
+          lang={lang}
+          title={lang === 'nl' ? '📸 Klik! "Zeg eens cheese…"' : '📸 Click! "Say cheese…"'}
+          caption={
+            lang === 'nl'
+              ? 'De patiënt was iets minder enthousiast over de fotoshoot dan de arts.'
+              : 'The patient was slightly less excited about the photo shoot than the doctor.'
+          }
+          onClose={() => setEyePopup(false)}
+        />
+      )}
       {/* Left: Physician Companion App (STOW-RS) */}
       <div className="rounded-2xl bg-slate-950 border-2 border-slate-800 p-3 flex flex-col justify-between gap-3">
         <div>
@@ -396,7 +421,7 @@ export const Step2ConsultAndPhoto: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => (phoneUnlocked ? triggerMessages(2, ['stow_rs']) : setPhoneUnlocked(true))}
+          onClick={handleCapture}
           className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
             stowDone
               ? 'bg-slate-900 border-slate-700 text-slate-400'
