@@ -48,45 +48,39 @@
 
 /* Data Continuity Highlight Classes */
 .continuity-identity {
-  background-color: rgba(59, 130, 246, 0.22);
-  border-color: rgba(59, 130, 246, 0.75);
+  background-color: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.65);
   color: #dbeafe;
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4), 0 0 12px rgba(59, 130, 246, 0.28);
 }
 
 .continuity-identity-light {
   background-color: rgba(219, 234, 254, 0.95);
-  border-color: rgba(37, 99, 235, 0.8);
+  border-color: rgba(37, 99, 235, 0.75);
   color: #1e3a8a;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
 }
 
 .continuity-order {
-  background-color: rgba(245, 158, 11, 0.22);
-  border-color: rgba(245, 158, 11, 0.75);
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.65);
   color: #fef3c7;
-  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 0 12px rgba(245, 158, 11, 0.28);
 }
 
 .continuity-order-light {
   background-color: rgba(254, 243, 199, 0.95);
-  border-color: rgba(217, 119, 6, 0.8);
+  border-color: rgba(217, 119, 6, 0.75);
   color: #78350f;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
 }
 
 .continuity-alert {
-  background-color: rgba(239, 68, 68, 0.24);
-  border-color: rgba(239, 68, 68, 0.85);
+  background-color: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.75);
   color: #fee2e2;
-  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.5), 0 0 14px rgba(239, 68, 68, 0.35);
 }
 
 .continuity-alert-light {
   background-color: rgba(254, 226, 226, 0.98);
-  border-color: rgba(220, 38, 38, 0.85);
+  border-color: rgba(220, 38, 38, 0.8);
   color: #7f1d1d;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4);
 }
 
 /* Map Animations */

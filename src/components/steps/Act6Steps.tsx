@@ -19,13 +19,13 @@ export const Step12MobileCheckIn: React.FC = () => {
   const checkedIn = isTriggered(12, 'fhir_encounter') && isTriggered(12, 'adt_arrival');
 
   return (
-    <div className="max-w-md mx-auto rounded-3xl border-4 border-slate-700 bg-slate-950 p-4 space-y-3 text-xs shadow-2xl">
+    <div className="max-w-md mx-auto rounded-3xl border-4 border-slate-800 bg-slate-950 p-4 space-y-3 text-xs shadow-2xl">
       <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span className="font-bold text-emerald-400 flex items-center gap-1.5">
-          <Smartphone className="w-4 h-4" />
+        <span className="font-bold text-white flex items-center gap-1.5">
+          <Smartphone className="w-4 h-4 text-slate-400" />
           mynexuzhealth · Check-In
         </span>
-        <span className="text-[10px] font-mono text-sky-300">UZ Leuven Campus Gasthuisberg</span>
+        <span className="text-[10px] font-mono text-slate-400">UZ Leuven Campus Gasthuisberg</span>
       </div>
 
       <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-1.5">
@@ -40,7 +40,7 @@ export const Step12MobileCheckIn: React.FC = () => {
       </div>
 
       {checkedIn ? (
-        <div className="rounded-xl bg-emerald-500/20 border border-emerald-400/60 p-3 text-emerald-100 space-y-1">
+        <div className="rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-3 text-emerald-100 space-y-1">
           <div className="font-bold flex items-center gap-1.5">
             <MapPin className="w-4 h-4 text-emerald-300" />
             U bent aangemeld!
@@ -57,8 +57,8 @@ export const Step12MobileCheckIn: React.FC = () => {
         onClick={() => triggerMessages(12, ['fhir_encounter', 'adt_arrival'])}
         className={`w-full py-2.5 px-3 rounded-xl font-bold cursor-pointer ${
           checkedIn
-            ? 'bg-emerald-500/25 border border-emerald-400/60 text-emerald-200'
-            : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
+            ? 'bg-slate-900 border border-slate-700 text-slate-400'
+            : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
         }`}
       >
         {checkedIn
@@ -85,12 +85,12 @@ export const Step13SafetyCatch: React.FC = () => {
 
   return (
     <div className="space-y-3 text-xs">
-      {/* Flashing Red MRI Contraindication Alert */}
+      {/* MRI Contraindication Alert */}
       <div
         className={`rounded-xl border-2 p-3.5 space-y-2 ${
           swapped
-            ? 'bg-emerald-950/35 border-emerald-500/60'
-            : 'bg-rose-950/50 border-rose-500 shadow-lg shadow-rose-500/20'
+            ? 'bg-emerald-950/30 border-emerald-500/50'
+            : 'bg-rose-950/45 border-rose-500/80'
         }`}
       >
         <div className="flex items-center justify-between flex-wrap gap-2">
@@ -116,7 +116,7 @@ export const Step13SafetyCatch: React.FC = () => {
           </span>
         </div>
 
-        <div className="rounded-lg bg-slate-950/80 border border-rose-500/40 p-2.5 space-y-1 text-[11px]">
+        <div className="rounded-lg bg-slate-950/80 border border-slate-800 p-2.5 space-y-1 text-[11px]">
           <div className="text-slate-300">
             <strong>Bron 1:</strong> ORU^R01 (UZ Leuven Stap 5) ·{' '}
             <strong>Bron 2:</strong> XDS Ontslagbrief ({state.clinical.hospital2Name} Stap 9)
@@ -144,7 +144,7 @@ export const Step13SafetyCatch: React.FC = () => {
             type="button"
             disabled={swapped}
             onClick={() => setMriBlockedWarning(true)}
-            className="px-3 py-2 rounded-lg border border-rose-500/60 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 font-semibold disabled:opacity-40 cursor-pointer"
+            className="px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 font-semibold disabled:opacity-40 cursor-pointer"
           >
             Proceed with 3T MRI
           </button>
@@ -152,7 +152,11 @@ export const Step13SafetyCatch: React.FC = () => {
           <button
             type="button"
             onClick={handleSwapToCt}
-            className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className={`px-4 py-2 rounded-lg font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+              swapped
+                ? 'bg-slate-900 border border-slate-700 text-slate-300'
+                : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+            }`}
           >
             <ArrowRightLeft className="w-4 h-4" />
             <span>
@@ -214,8 +218,8 @@ export const Step14CtChallenge: React.FC = () => {
       {/* 1. CT MWL C-FIND */}
       <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <span className="font-bold text-sky-300 flex items-center gap-1.5">
-            <Wrench className="w-4 h-4 text-amber-400" />
+          <span className="font-bold text-slate-200 flex items-center gap-1.5">
+            <Wrench className="w-4 h-4 text-slate-400" />
             1. CT Room 1 Worklist Query (C-FIND)
           </span>
           <div className="flex items-center gap-2">
@@ -230,7 +234,11 @@ export const Step14CtChallenge: React.FC = () => {
             <button
               type="button"
               onClick={handleQueryMwl}
-              className="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold cursor-pointer"
+              className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${
+                cfindOk
+                  ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                  : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+              }`}
             >
               Query MWL (C-FIND)
             </button>
@@ -241,7 +249,7 @@ export const Step14CtChallenge: React.FC = () => {
             className={`font-mono text-[11px] px-2.5 py-1.5 rounded border ${
               cfindOk
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
-                : 'bg-amber-500/15 border-amber-500/40 text-amber-200'
+                : 'bg-rose-500/15 border-rose-500/40 text-rose-200'
             }`}
           >
             {mwlFeedback}
@@ -253,13 +261,13 @@ export const Step14CtChallenge: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-emerald-300">2. Acquire CT Knee (C-STORE)</span>
+            <span className="font-bold text-slate-200">2. Acquire CT Knee (C-STORE)</span>
             {cstoreOk && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
           </div>
           {cstoreOk ? (
             <KneeCtVisual />
           ) : (
-            <div className="h-40 rounded-lg border border-dashed border-slate-700 flex items-center justify-center text-slate-500 text-center p-3">
+            <div className="h-40 rounded-lg border border-dashed border-slate-800 flex items-center justify-center text-slate-500 text-center p-3">
               {lang === 'nl'
                 ? 'Query eerst MWL met Modality=CT'
                 : 'Query MWL with Modality=CT first'}
@@ -269,21 +277,27 @@ export const Step14CtChallenge: React.FC = () => {
             type="button"
             disabled={!cfindOk}
             onClick={() => triggerMessages(14, ['ct_cstore'])}
-            className="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-bold cursor-pointer disabled:cursor-not-allowed"
+            className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer disabled:cursor-not-allowed ${
+              cstoreOk
+                ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                : cfindOk
+                ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                : 'bg-slate-900 border border-slate-800 text-slate-600'
+            }`}
           >
             {cstoreOk ? 'CT Knee Stored (C-STORE) ✓' : 'Acquire CT Knee & Send to PACS'}
           </button>
         </div>
 
-        <div className="rounded-xl bg-slate-950 border border-amber-500/40 p-3 flex flex-col justify-between gap-2.5">
+        <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-amber-300">3. Prefetch Prior Study (C-MOVE)</span>
+              <span className="font-bold text-slate-200">3. Prefetch Prior Study (C-MOVE)</span>
               {cmoveOk && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
             </div>
             <p className="text-[11px] text-slate-400">
               Spec: Push prior RX study (<ContinuityValue category="order">{state.clinical.rxStudyUid.slice(-10)}</ContinuityValue>) to workstation{' '}
-              <code className="text-sky-300">UZL_RAD_WS01</code>.
+              <code className="text-slate-200">UZL_RAD_WS01</code>.
             </p>
             <label className="block space-y-1">
               <span className="text-[11px] text-slate-400">Move Destination AE Title</span>
@@ -291,7 +305,7 @@ export const Step14CtChallenge: React.FC = () => {
                 type="text"
                 value={moveDestAe}
                 onChange={(e) => setMoveDestAe(e.target.value)}
-                className="w-full rounded bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-amber-300"
+                className="w-full rounded bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-white"
               />
             </label>
             {moveFeedback && (
@@ -312,7 +326,13 @@ export const Step14CtChallenge: React.FC = () => {
             type="button"
             disabled={!cstoreOk}
             onClick={handleCmove}
-            className="w-full py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-40 text-slate-950 font-bold cursor-pointer disabled:cursor-not-allowed"
+            className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer disabled:cursor-not-allowed ${
+              cmoveOk
+                ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                : cstoreOk
+                ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                : 'bg-slate-900 border border-slate-800 text-slate-600'
+            }`}
           >
             {cmoveOk ? 'Prior RX Prefetched (C-MOVE) ✓' : 'Prefetch Prior RX (C-MOVE)'}
           </button>
@@ -331,12 +351,12 @@ export const Step15JourneyRecap: React.FC = () => {
   return (
     <div className="space-y-3 text-xs">
       {/* Final Report Banner */}
-      <div className="rounded-xl bg-gradient-to-r from-emerald-500/15 via-sky-500/15 to-purple-500/15 border border-emerald-500/40 p-3 flex items-center justify-between flex-wrap gap-2">
+      <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 flex items-center justify-between flex-wrap gap-2">
         <div>
-          <div className="font-bold text-emerald-300 text-sm">
+          <div className="font-bold text-white text-sm">
             CT Knie Rechts: Lichte botkneuzing, geen fractuur!
           </div>
-          <div className="text-[11px] text-slate-300">
+          <div className="text-[11px] text-slate-400">
             {allFiredMessages.length} live berichten uitgewisseld over 7 standaarden (HL7v2, DICOM
             DIMSE, DICOMweb, FHIR, IHE XDS.b/XDS-I.b, PIXm, KMEHR).
           </div>
@@ -344,7 +364,11 @@ export const Step15JourneyRecap: React.FC = () => {
         <button
           type="button"
           onClick={() => triggerMessages(15, ['oru_ct_final'])}
-          className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer"
+          className={`px-3.5 py-2 rounded-lg font-bold cursor-pointer ${
+            finalDone
+              ? 'bg-slate-900 border border-slate-700 text-slate-400'
+              : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+          }`}
         >
           {finalDone ? 'Eindverslag Gepubliceerd ✓' : 'Publiceer Eindverslag (ORU^R01 + XDS)'}
         </button>
@@ -357,8 +381,8 @@ export const Step15JourneyRecap: React.FC = () => {
           onClick={() => setViewTab('matrix')}
           className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
             viewTab === 'matrix'
-              ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-              : 'bg-slate-950 border-slate-800 text-slate-400'
+              ? 'bg-slate-800 border-slate-500 text-white'
+              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
           }`}
         >
           Data Continuity Traceability
@@ -368,8 +392,8 @@ export const Step15JourneyRecap: React.FC = () => {
           onClick={() => setViewTab('app')}
           className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
             viewTab === 'app'
-              ? 'bg-purple-500/20 border-purple-400 text-purple-200'
-              : 'bg-slate-950 border-slate-800 text-slate-400'
+              ? 'bg-slate-800 border-slate-500 text-white'
+              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
           }`}
         >
           mynexuzhealth Notificatie
@@ -379,8 +403,8 @@ export const Step15JourneyRecap: React.FC = () => {
           onClick={() => setViewTab('gp')}
           className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
             viewTab === 'gp'
-              ? 'bg-orange-500/20 border-orange-400 text-orange-200'
-              : 'bg-slate-950 border-slate-800 text-slate-400'
+              ? 'bg-slate-800 border-slate-500 text-white'
+              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
           }`}
         >
           GP PACSonWEB Timeline
@@ -389,35 +413,44 @@ export const Step15JourneyRecap: React.FC = () => {
 
       {viewTab === 'matrix' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          <div className="rounded-xl bg-blue-950/30 border border-blue-500/40 p-3 space-y-1.5">
-            <div className="font-bold text-blue-300">🟦 Patient Identity</div>
-            <div className="font-mono text-[11px] text-blue-100">INSZ: {state.patient.insz}</div>
-            <div className="font-mono text-[11px] text-blue-200">UZL: {state.patient.uzlPid}</div>
-            <div className="font-mono text-[11px] text-blue-200">H2: {state.patient.hosp2Pid}</div>
-            <p className="text-[11px] text-slate-300 pt-1">
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
+            <div className="font-bold text-blue-300 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
+              Patient Identity
+            </div>
+            <div className="font-mono text-[11px] text-slate-200">INSZ: {state.patient.insz}</div>
+            <div className="font-mono text-[11px] text-slate-300">UZL: {state.patient.uzlPid}</div>
+            <div className="font-mono text-[11px] text-slate-300">H2: {state.patient.hosp2Pid}</div>
+            <p className="text-[11px] text-slate-400 pt-1">
               PID-3 &amp; PIXm koppelden twee gescheiden ziekenhuisnummers via één Belgisch INSZ.
             </p>
           </div>
 
-          <div className="rounded-xl bg-amber-950/30 border border-amber-500/40 p-3 space-y-1.5">
-            <div className="font-bold text-amber-300">🟧 Order &amp; Study Tracking</div>
-            <div className="font-mono text-[11px] text-amber-100">
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
+            <div className="font-bold text-amber-300 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              Order &amp; Study Tracking
+            </div>
+            <div className="font-mono text-[11px] text-slate-200">
               RX: {state.clinical.rxAccession}
             </div>
-            <div className="font-mono text-[11px] text-amber-100">
+            <div className="font-mono text-[11px] text-slate-200">
               CT: {state.clinical.ctAccession}
             </div>
-            <p className="text-[11px] text-slate-300 pt-1">
+            <p className="text-[11px] text-slate-400 pt-1">
               ORM^O01 → C-FIND → C-STORE → XDS-I.b → WADO-RS &amp; C-MOVE zonder manueel overtypen.
             </p>
           </div>
 
-          <div className="rounded-xl bg-rose-950/30 border border-rose-500/40 p-3 space-y-1.5">
-            <div className="font-bold text-rose-300">🟥 Safety Loop (Metaalsplinter)</div>
-            <div className="text-[11px] text-rose-100">
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
+            <div className="font-bold text-rose-300 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-rose-400" />
+              Safety Loop (Metaalsplinter)
+            </div>
+            <div className="text-[11px] text-slate-200">
               Stap 1 Klacht → Stap 5 ORU^R01 → Stap 6 Spoed → Stap 13 3T-MRI Blok.
             </div>
-            <p className="text-[11px] text-slate-300 pt-1">
+            <p className="text-[11px] text-slate-400 pt-1">
               Interoperabiliteit voorkwam een ernstig MRI-incident.
             </p>
           </div>
@@ -425,11 +458,11 @@ export const Step15JourneyRecap: React.FC = () => {
       )}
 
       {viewTab === 'app' && (
-        <div className="rounded-xl bg-slate-950 border border-purple-500/40 p-3 space-y-1.5">
-          <div className="font-bold text-emerald-400">
-            🔔 mynexuzhealth Push Notificatie ({state.patient.firstName})
+        <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
+          <div className="font-bold text-white">
+            mynexuzhealth Push Notificatie ({state.patient.firstName})
           </div>
-          <p className="text-slate-200">
+          <p className="text-slate-300">
             &ldquo;Nieuw verslag beschikbaar: CT Knie Rechts ({state.staff.radiologist}) — Lichte
             botkneuzing, geen fractuur.&rdquo;
           </p>
@@ -437,8 +470,8 @@ export const Step15JourneyRecap: React.FC = () => {
       )}
 
       {viewTab === 'gp' && (
-        <div className="rounded-xl bg-slate-950 border border-orange-500/40 p-3 space-y-1.5">
-          <div className="font-bold text-orange-300">
+        <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
+          <div className="font-bold text-white">
             Huisarts Dossier — {state.patient.gpName}
           </div>
           <ul className="list-disc pl-4 text-slate-300 space-y-1">
@@ -453,7 +486,7 @@ export const Step15JourneyRecap: React.FC = () => {
         <button
           type="button"
           onClick={() => resetAll(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-bold cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>

@@ -80,7 +80,7 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [continuityFilters, setContinuityFilters] = useState<Record<ContinuityCategory, boolean>>({
     identity: true,
     order: true,
-    alert: false,
+    alert: true,
   });
   const [hoveredContinuity, setHoveredContinuity] = useState<ContinuityCategory | null>(null);
   const [lang, setLang] = useState<Language>('nl');

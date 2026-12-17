@@ -51,8 +51,8 @@ export const Step8DigitalOrChallenge: React.FC = () => {
       {/* Live Surgical Endoscopic Feed */}
       <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-rose-300 flex items-center gap-1.5">
-            <Film className="w-4 h-4" />
+          <span className="font-bold text-slate-200 flex items-center gap-1.5">
+            <Film className="w-4 h-4 text-slate-400" />
             Digital OR 4 — {state.staff.cardiacSurgeon}
           </span>
           <ContinuityValue category="order" className="font-mono text-[10px]">
@@ -75,15 +75,15 @@ export const Step8DigitalOrChallenge: React.FC = () => {
       </div>
 
       {/* OR Capture Box Troubleshooting */}
-      <div className="rounded-xl bg-slate-950 border border-amber-500/40 p-3.5 flex flex-col justify-between gap-3 text-xs">
+      <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex flex-col justify-between gap-3 text-xs">
         <div className="space-y-3">
-          <div className="flex items-center gap-1.5 font-bold text-amber-300">
-            <Wrench className="w-4 h-4" />
+          <div className="flex items-center gap-1.5 font-bold text-slate-200">
+            <Wrench className="w-4 h-4 text-slate-400" />
             <span>OR Video Router — Capture Box Config</span>
           </div>
 
           <div className="rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] text-slate-300">
-            <strong className="text-sky-300">Hospital IT Spec:</strong>{' '}
+            <strong className="text-white">Hospital IT Spec:</strong>{' '}
             {lang === 'nl'
               ? 'Gebruik MPEG-4 AVC/H.264 High Profile (1.2.840.10008.1.2.4.102) en stuur naar AZM_PROD_PACS.'
               : 'Use MPEG-4 AVC/H.264 High Profile (1.2.840.10008.1.2.4.102) and target AZM_PROD_PACS.'}
@@ -111,7 +111,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
               type="text"
               value={destAe}
               onChange={(e) => setDestAe(e.target.value)}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-amber-300"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-white"
             />
           </label>
         </div>
@@ -121,7 +121,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
           onClick={handleTestAndArchive}
           className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer ${
             done
-              ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-200'
+              ? 'bg-slate-900 border border-slate-700 text-slate-400'
               : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
           }`}
         >
@@ -146,8 +146,8 @@ export const Step9WardAndDischarge: React.FC = () => {
         <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex flex-col justify-between gap-3">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-emerald-300 flex items-center gap-1.5">
-                <BedDouble className="w-4 h-4" />
+              <span className="font-bold text-slate-200 flex items-center gap-1.5">
+                <BedDouble className="w-4 h-4 text-slate-400" />
                 {state.clinical.hospital2Name} — Bed Management
               </span>
               {transferDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
@@ -165,8 +165,8 @@ export const Step9WardAndDischarge: React.FC = () => {
             onClick={() => triggerMessages(9, ['adt_a02'])}
             className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer ${
               transferDone
-                ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-200'
-                : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
             }`}
           >
             {transferDone
@@ -179,8 +179,8 @@ export const Step9WardAndDischarge: React.FC = () => {
         <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex flex-col justify-between gap-3">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-orange-300 flex items-center gap-1.5">
-                <DoorOpen className="w-4 h-4" />
+              <span className="font-bold text-slate-200 flex items-center gap-1.5">
+                <DoorOpen className="w-4 h-4 text-slate-400" />
                 Ontslagbrief &amp; eHealth Hub
               </span>
               {dischargeDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
@@ -199,8 +199,10 @@ export const Step9WardAndDischarge: React.FC = () => {
             onClick={() => triggerMessages(9, ['adt_a03', 'xds_discharge'])}
             className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
               dischargeDone
-                ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-200'
-                : 'bg-orange-500 hover:bg-orange-400 text-slate-950'
+                ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                : transferDone
+                ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                : 'bg-slate-900 border border-slate-800 text-slate-600'
             }`}
           >
             {dischargeDone

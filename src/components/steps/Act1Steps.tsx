@@ -54,10 +54,10 @@ export const Step1Registration: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* KWS Registration Header */}
-      <div className="rounded-xl bg-slate-950/75 border border-sky-500/30 p-3.5">
+      <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5">
         <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200 font-mono text-[11px] font-bold">
               KWS · UZ Leuven
             </span>
             <span className="text-xs font-semibold text-white">
@@ -69,8 +69,8 @@ export const Step1Registration: React.FC = () => {
             onClick={handleReadEid}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
               eidRead
-                ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                : 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950 shadow-md shadow-sky-500/20'
+                ? 'bg-slate-900 border-slate-700 text-slate-400'
+                : 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ export const Step1Registration: React.FC = () => {
               type="text"
               value={state.patient.firstName}
               onChange={(e) => updatePatient({ firstName: e.target.value })}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-sky-400"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-slate-400"
             />
           </label>
           <label className="space-y-1">
@@ -107,7 +107,7 @@ export const Step1Registration: React.FC = () => {
               type="text"
               value={state.patient.lastName}
               onChange={(e) => updatePatient({ lastName: e.target.value })}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-sky-400"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-slate-400"
             />
           </label>
           <label className="space-y-1">
@@ -121,7 +121,7 @@ export const Step1Registration: React.FC = () => {
               type="text"
               value={state.patient.insz}
               onChange={(e) => updatePatient({ insz: e.target.value })}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-sky-300 focus:outline-none focus:border-sky-400"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </label>
           <label className="space-y-1">
@@ -132,7 +132,7 @@ export const Step1Registration: React.FC = () => {
               type="text"
               value={state.staff.ophthalmologist}
               onChange={(e) => updateStaff({ ophthalmologist: e.target.value })}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-sky-400"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-slate-400"
             />
           </label>
           <label className="space-y-1 sm:col-span-2">
@@ -146,7 +146,7 @@ export const Step1Registration: React.FC = () => {
               type="text"
               value={state.clinical.reasonForVisit}
               onChange={(e) => updateClinical({ reasonForVisit: e.target.value })}
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-amber-200 focus:outline-none focus:border-amber-400"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </label>
         </div>
@@ -157,9 +157,9 @@ export const Step1Registration: React.FC = () => {
         {/* GP SumEHR Card */}
         <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
           <div>
-            <div className="flex items-center justify-between text-xs font-semibold text-orange-300 mb-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1">
               <span className="flex items-center gap-1.5">
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4 text-slate-400" />
                 Vitalink / SumEHR
               </span>
               {sumehrDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
@@ -170,16 +170,22 @@ export const Step1Registration: React.FC = () => {
                 : 'Fetch GP SumEHR medical summary & allergies over the Belgian eHealth network.'}
             </p>
             {sumehrDone && (
-              <div className="mt-2 rounded-lg bg-orange-500/10 border border-orange-500/30 p-2 text-[11px] text-orange-100 space-y-0.5">
+              <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] text-slate-200 space-y-0.5">
                 <div className="font-semibold">{state.patient.gpName}</div>
-                <div className="text-orange-200/80">Allergie: Geen gekende medicatie-allergie</div>
+                <div className="text-slate-400">Allergie: Geen gekende medicatie-allergie</div>
               </div>
             )}
           </div>
           <button
             type="button"
             onClick={handleQuerySumEhr}
-            className="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/50 text-orange-200 cursor-pointer"
+            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
+              sumehrDone
+                ? 'bg-slate-900 border-slate-700 text-slate-400'
+                : eidRead
+                ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
+                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+            }`}
           >
             {sumehrDone
               ? lang === 'nl'
@@ -194,9 +200,9 @@ export const Step1Registration: React.FC = () => {
         {/* eHealth Informed Consent Card */}
         <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
           <div>
-            <div className="flex items-center justify-between text-xs font-semibold text-emerald-300 mb-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4" />
+                <ShieldCheck className="w-4 h-4 text-slate-400" />
                 eHealth Informed Consent
               </span>
               {adtDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
@@ -209,7 +215,7 @@ export const Step1Registration: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowLegalModal((v) => !v)}
-              className="mt-1 text-[11px] text-sky-400 hover:underline cursor-pointer"
+              className="mt-1 text-[11px] text-slate-300 hover:text-white underline underline-offset-2 cursor-pointer"
             >
               {showLegalModal
                 ? lang === 'nl'
@@ -220,7 +226,7 @@ export const Step1Registration: React.FC = () => {
                 : 'What is eHealth IC & Therapeutic Link?'}
             </button>
             {showLegalModal && (
-              <div className="mt-1.5 rounded-lg bg-sky-500/10 border border-sky-500/30 p-2 text-[11px] text-sky-100">
+              <div className="mt-1.5 rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-slate-300">
                 {lang === 'nl'
                   ? 'In België mag een extern ziekenhuis jouw data pas opvragen als (1) je eHealth Informed Consent actief staat én (2) er een Therapeutische Relatie (eID-lezing of spoedverklaring) geregistreerd is.'
                   : 'In Belgium, another hospital may query your records only when (1) eHealth Informed Consent is active and (2) a Therapeutic Relationship is established.'}
@@ -232,8 +238,10 @@ export const Step1Registration: React.FC = () => {
             onClick={handleSignConsent}
             className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
               adtDone
-                ? 'bg-emerald-500/25 border-emerald-400/60 text-emerald-100'
-                : 'bg-emerald-500 hover:bg-emerald-400 border-emerald-400 text-slate-950'
+                ? 'bg-slate-900 border-slate-700 text-slate-400'
+                : sumehrDone
+                ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
+                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
             }`}
           >
             {adtDone
@@ -258,14 +266,14 @@ export const Step2ConsultAndPhoto: React.FC = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
       {/* Left: Physician Companion App (STOW-RS) */}
-      <div className="rounded-2xl bg-slate-950 border-2 border-slate-700 p-3 flex flex-col justify-between gap-3">
+      <div className="rounded-2xl bg-slate-950 border-2 border-slate-800 p-3 flex flex-col justify-between gap-3">
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-purple-300 flex items-center gap-1.5">
-              <Camera className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+              <Camera className="w-3.5 h-3.5 text-slate-400" />
               nexuzhealth Companion App
             </span>
-            <span className="text-[10px] font-mono text-slate-400">DICOMweb STOW-RS</span>
+            <span className="text-[10px] font-mono text-slate-500">DICOMweb STOW-RS</span>
           </div>
 
           <EyePhotoVisual captured={stowDone} />
@@ -273,13 +281,13 @@ export const Step2ConsultAndPhoto: React.FC = () => {
           <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] space-y-1">
             <div className="flex justify-between">
               <span className="text-slate-400">PatientID:</span>
-              <ContinuityValue category="identity" className="font-mono text-sky-300">
+              <ContinuityValue category="identity" className="font-mono">
                 {state.patient.uzlPid}
               </ContinuityValue>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Modality:</span>
-              <span className="font-mono text-purple-300">XC (External Photo)</span>
+              <span className="font-mono text-slate-200">XC (External Photo)</span>
             </div>
           </div>
         </div>
@@ -289,8 +297,8 @@ export const Step2ConsultAndPhoto: React.FC = () => {
           onClick={() => triggerMessages(2, ['stow_rs'])}
           className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
             stowDone
-              ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-              : 'bg-purple-500 hover:bg-purple-400 border-purple-400 text-white'
+              ? 'bg-slate-900 border-slate-700 text-slate-400'
+              : 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
           }`}
         >
           {stowDone
@@ -304,14 +312,14 @@ export const Step2ConsultAndPhoto: React.FC = () => {
       </div>
 
       {/* Right: KWS Order Entry (ORM^O01) */}
-      <div className="rounded-xl bg-slate-950/85 border border-sky-500/35 p-3.5 flex flex-col justify-between gap-3">
+      <div className="rounded-xl bg-slate-950/85 border border-slate-800 p-3.5 flex flex-col justify-between gap-3">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-300 flex items-center gap-1.5">
-              <Stethoscope className="w-4 h-4" />
+            <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+              <Stethoscope className="w-4 h-4 text-slate-400" />
               KWS Order Entry
             </span>
-            <span className="text-[10px] font-mono text-emerald-300">HL7v2 ORM^O01</span>
+            <span className="text-[10px] font-mono text-slate-500">HL7v2 ORM^O01</span>
           </div>
 
           <div className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 text-xs space-y-1.5">
@@ -321,19 +329,19 @@ export const Step2ConsultAndPhoto: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Onderzoek:</span>
-              <span className="font-mono text-sky-300 font-semibold">
+              <span className="font-mono text-slate-100 font-semibold">
                 RX_ORBIT (RX Schedel &amp; Oogkassen)
               </span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">AccessionNumber:</span>
-              <ContinuityValue category="order" className="font-mono text-amber-300 font-bold">
+              <ContinuityValue category="order" className="font-mono font-bold">
                 {state.clinical.rxAccession}
               </ContinuityValue>
             </div>
             <div className="pt-1 border-t border-slate-800">
               <span className="text-slate-400 block text-[11px]">Klinische indicatie:</span>
-              <ContinuityValue category="alert" className="text-amber-200 text-[11px] mt-0.5">
+              <ContinuityValue category="alert" className="text-[11px] mt-0.5">
                 {state.clinical.reasonForVisit}
               </ContinuityValue>
             </div>
@@ -345,8 +353,10 @@ export const Step2ConsultAndPhoto: React.FC = () => {
           onClick={() => triggerMessages(2, ['orm_rx'])}
           className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
             ormDone
-              ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-              : 'bg-emerald-500 hover:bg-emerald-400 border-emerald-400 text-slate-950'
+              ? 'bg-slate-900 border-slate-700 text-slate-400'
+              : stowDone
+              ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
+              : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
           }`}
         >
           <span className="inline-flex items-center gap-1.5">

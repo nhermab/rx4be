@@ -9,15 +9,19 @@ interface PayloadHighlighterProps {
 }
 
 function getContinuityChipClass(cat?: ContinuityCategory, active?: boolean, selected?: boolean): string {
-  if (selected) {
-    return 'bg-sky-500/35 border-sky-300 text-white ring-1 ring-sky-300';
-  }
   if (cat && active) {
-    if (cat === 'identity') return 'continuity-identity border';
-    if (cat === 'order') return 'continuity-order border';
-    if (cat === 'alert') return 'continuity-alert border';
+    const base =
+      cat === 'identity'
+        ? 'continuity-identity border'
+        : cat === 'order'
+        ? 'continuity-order border'
+        : 'continuity-alert border';
+    return selected ? `${base} ring-1 ring-white/70` : base;
   }
-  return 'bg-slate-800/80 border-slate-700/80 text-slate-100 hover:border-sky-400/70 hover:bg-slate-800';
+  if (selected) {
+    return 'bg-slate-700 border-slate-300 text-white';
+  }
+  return 'bg-slate-800/80 border-slate-700 text-slate-100 hover:border-slate-500 hover:bg-slate-800';
 }
 
 export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
@@ -89,27 +93,26 @@ export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
     key: string
   ): React.ReactNode => {
     if (format === 'hl7v2') {
-      // Color segment headers & pipes cleanly
       const parts = text.split(/(\|)/);
       return (
         <span key={key}>
           {parts.map((part, i) => {
             if (part === '|') {
               return (
-                <span key={i} className="text-slate-500 font-bold">
+                <span key={i} className="text-slate-600 font-bold">
                   |
                 </span>
               );
             }
             if (i === 0 && /^(MSH|EVN|PID|PV1|PV2|ORC|OBR|OBX)/.test(part)) {
               return (
-                <span key={i} className="text-cyan-400 font-bold">
+                <span key={i} className="text-slate-100 font-bold">
                   {part}
                 </span>
               );
             }
             return (
-              <span key={i} className="text-emerald-200/90">
+              <span key={i} className="text-slate-300">
                 {part}
               </span>
             );
@@ -121,7 +124,7 @@ export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
     if (format === 'dicom') {
       if (text.startsWith('==') || text.startsWith('--')) {
         return (
-          <span key={key} className="text-sky-400 font-bold">
+          <span key={key} className="text-slate-100 font-bold">
             {text}
           </span>
         );
@@ -130,8 +133,8 @@ export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
       if (tagMatch) {
         return (
           <span key={key}>
-            <span className="text-sky-300">{tagMatch[1]}</span>
-            <span className="text-slate-100">{tagMatch[2]}</span>
+            <span className="text-slate-400">{tagMatch[1]}</span>
+            <span className="text-slate-200">{tagMatch[2]}</span>
           </span>
         );
       }
@@ -145,13 +148,13 @@ export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
     if (format === 'http-json') {
       if (/^(GET|POST|HTTP\/1\.1|Host:|Content-Type:|Accept:|Authorization:|X-)/.test(text)) {
         return (
-          <span key={key} className="text-purple-300 font-semibold">
+          <span key={key} className="text-slate-100 font-semibold">
             {text}
           </span>
         );
       }
       return (
-        <span key={key} className="text-slate-200">
+        <span key={key} className="text-slate-300">
           {text}
         </span>
       );
@@ -160,13 +163,13 @@ export const PayloadHighlighter: React.FC<PayloadHighlighterProps> = ({
     // XML
     if (text.trim().startsWith('<!--')) {
       return (
-        <span key={key} className="text-amber-300/80 italic">
+        <span key={key} className="text-slate-500 italic">
           {text}
         </span>
       );
     }
     return (
-      <span key={key} className="text-orange-200/90">
+      <span key={key} className="text-slate-300">
         {text}
       </span>
     );

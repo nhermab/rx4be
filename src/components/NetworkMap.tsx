@@ -319,6 +319,16 @@ export const NetworkMap: React.FC = () => {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   const activePatientNode = NODE_COORDS[currentStepDef.patientNode];
+  const activeZone: 'home' | 'gp' | 'uzl' | 'ehealth' | 'h2' =
+    currentStepDef.patientNode.startsWith('home_') || currentStepDef.patientNode === 'patient_phone'
+      ? 'home'
+      : currentStepDef.patientNode === 'gp_practice'
+      ? 'gp'
+      : currentStepDef.patientNode.startsWith('uzl_')
+      ? 'uzl'
+      : currentStepDef.patientNode.startsWith('ehealth_')
+      ? 'ehealth'
+      : 'h2';
   const initials = `${state.patient.firstName.charAt(0) || 'P'}${
     state.patient.lastName.charAt(0) || 'T'
   }`.toUpperCase();
@@ -366,22 +376,22 @@ export const NetworkMap: React.FC = () => {
   return (
     <section className="flex flex-col h-full bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-900/90">
+      <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-950/80">
         <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-sky-400" />
+          <MapPin className="w-4 h-4 text-slate-400" />
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200">
             {t(lang, 'mapTitle')}
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          <Radio className="w-2.5 h-2.5 animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-800">
+          <Radio className="w-2.5 h-2.5 text-slate-400" />
           LIVE
         </span>
       </div>
 
       {/* Active Location Banner */}
       <div className="shrink-0 px-3 py-1.5 bg-slate-950/70 border-b border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
-        <span className="text-slate-300 font-medium truncate">
+        <span className="text-slate-200 font-medium truncate">
           📍 {currentStepDef.locationLabel[lang]}
         </span>
         {state.clinical.metalAlertFlag && (
@@ -438,11 +448,17 @@ export const NetworkMap: React.FC = () => {
             width="284"
             height="86"
             rx="10"
-            fill="#0f172a"
-            stroke="#334155"
-            strokeWidth="1.2"
+            fill="#0b1120"
+            stroke={activeZone === 'home' ? '#475569' : '#1e293b'}
+            strokeWidth={activeZone === 'home' ? 1.5 : 1.1}
           />
-          <text x="20" y="25" fill="#94a3b8" fontSize="9.5" fontWeight="700">
+          <text
+            x="20"
+            y="25"
+            fill={activeZone === 'home' ? '#e2e8f0' : '#64748b'}
+            fontSize="9.5"
+            fontWeight="700"
+          >
             {t(lang, 'zoneHome').toUpperCase()}
           </text>
 
@@ -453,11 +469,17 @@ export const NetworkMap: React.FC = () => {
             width="106"
             height="86"
             rx="10"
-            fill="#0f172a"
-            stroke="#334155"
-            strokeWidth="1.2"
+            fill="#0b1120"
+            stroke={activeZone === 'gp' ? '#475569' : '#1e293b'}
+            strokeWidth={activeZone === 'gp' ? 1.5 : 1.1}
           />
-          <text x="313" y="25" fill="#94a3b8" fontSize="9.5" fontWeight="700">
+          <text
+            x="313"
+            y="25"
+            fill={activeZone === 'gp' ? '#e2e8f0' : '#64748b'}
+            fontSize="9.5"
+            fontWeight="700"
+          >
             {t(lang, 'zoneGp').toUpperCase()}
           </text>
 
@@ -468,12 +490,17 @@ export const NetworkMap: React.FC = () => {
             width="400"
             height="218"
             rx="12"
-            fill="#0c1729"
-            stroke="#1e40af"
-            strokeOpacity="0.65"
-            strokeWidth="1.4"
+            fill="#0b1120"
+            stroke={activeZone === 'uzl' ? '#475569' : '#1e293b'}
+            strokeWidth={activeZone === 'uzl' ? 1.5 : 1.1}
           />
-          <text x="20" y="125" fill="#60a5fa" fontSize="10" fontWeight="800">
+          <text
+            x="20"
+            y="125"
+            fill={activeZone === 'uzl' ? '#e2e8f0' : '#64748b'}
+            fontSize="10"
+            fontWeight="800"
+          >
             {t(lang, 'zoneUzl').toUpperCase()}
           </text>
           {/* Subtle divider between Clinical Rooms and IT Servers */}
@@ -482,11 +509,11 @@ export const NetworkMap: React.FC = () => {
             y1="130"
             x2="305"
             y2="318"
-            stroke="#1e3a8a"
+            stroke="#1e293b"
             strokeDasharray="3 3"
             strokeWidth="1"
           />
-          <text x="314" y="133" fill="#64748b" fontSize="8" fontWeight="700">
+          <text x="314" y="133" fill="#475569" fontSize="8" fontWeight="700">
             IT / PACS / RIS
           </text>
 
@@ -497,13 +524,18 @@ export const NetworkMap: React.FC = () => {
             width="400"
             height="96"
             rx="12"
-            fill="#141326"
-            stroke="#f97316"
-            strokeOpacity="0.55"
-            strokeWidth="1.4"
+            fill="#0b1120"
+            stroke={activeZone === 'ehealth' ? '#475569' : '#1e293b'}
+            strokeWidth={activeZone === 'ehealth' ? 1.5 : 1.1}
             strokeDasharray="5 3"
           />
-          <text x="20" y="357" fill="#fb923c" fontSize="10" fontWeight="800">
+          <text
+            x="20"
+            y="357"
+            fill={activeZone === 'ehealth' ? '#e2e8f0' : '#64748b'}
+            fontSize="10"
+            fontWeight="800"
+          >
             {t(lang, 'zoneEhealth').toUpperCase()}
           </text>
 
@@ -514,12 +546,17 @@ export const NetworkMap: React.FC = () => {
             width="400"
             height="190"
             rx="12"
-            fill="#0d1b22"
-            stroke="#0d9488"
-            strokeOpacity="0.65"
-            strokeWidth="1.4"
+            fill="#0b1120"
+            stroke={activeZone === 'h2' ? '#475569' : '#1e293b'}
+            strokeWidth={activeZone === 'h2' ? 1.5 : 1.1}
           />
-          <text x="20" y="468" fill="#2dd4bf" fontSize="10" fontWeight="800">
+          <text
+            x="20"
+            y="468"
+            fill={activeZone === 'h2' ? '#e2e8f0' : '#64748b'}
+            fontSize="10"
+            fontWeight="800"
+          >
             {`${t(lang, 'zoneH2')} ${state.clinical.hospital2Name}`.toUpperCase()}
           </text>
           <line
@@ -527,11 +564,11 @@ export const NetworkMap: React.FC = () => {
             y1="472"
             x2="286"
             y2="630"
-            stroke="#115e59"
+            stroke="#1e293b"
             strokeDasharray="3 3"
             strokeWidth="1"
           />
-          <text x="294" y="476" fill="#64748b" fontSize="8" fontWeight="700">
+          <text x="294" y="476" fill="#475569" fontSize="8" fontWeight="700">
             IT / LIS / PACS
           </text>
 
@@ -582,22 +619,18 @@ export const NetworkMap: React.FC = () => {
             const rectW = nodeId === 'gp_practice' ? 92 : nodeId === 'ehealth_platform' ? 156 : nodeId === 'ehealth_hub' ? 166 : boxW;
 
             const fill = isMriBlocked
-              ? '#450a0a'
-              : node.kind === 'server'
-              ? '#1e293b'
-              : node.kind === 'external'
-              ? '#1e1b4b'
-              : '#172554';
+              ? '#2a0f14'
+              : isPatientHere
+              ? '#172033'
+              : '#0f172a';
 
             const stroke = isSelected
-              ? '#38bdf8'
+              ? '#cbd5e1'
               : isMriBlocked
-              ? '#ef4444'
+              ? '#dc2626'
               : isPatientHere
-              ? '#10b981'
-              : node.kind === 'server'
-              ? '#475569'
-              : '#3b82f6';
+              ? '#e2e8f0'
+              : '#263245';
 
             return (
               <g
@@ -613,16 +646,16 @@ export const NetworkMap: React.FC = () => {
                   height={boxH}
                   rx="7"
                   fill={fill}
-                  fillOpacity="0.92"
+                  fillOpacity="0.95"
                   stroke={stroke}
-                  strokeWidth={isPatientHere || isSelected ? 2 : 1.1}
+                  strokeWidth={isPatientHere || isSelected ? 1.8 : 1}
                 />
                 <text
                   y={-3}
                   textAnchor="middle"
-                  fill={isMriBlocked ? '#fecaca' : '#f1f5f9'}
+                  fill={isMriBlocked ? '#fecaca' : isPatientHere ? '#ffffff' : '#94a3b8'}
                   fontSize="9.5"
-                  fontWeight="700"
+                  fontWeight={isPatientHere ? '700' : '600'}
                 >
                   {node.label}
                 </text>
@@ -630,7 +663,7 @@ export const NetworkMap: React.FC = () => {
                   <text
                     y={10}
                     textAnchor="middle"
-                    fill={isMriBlocked ? '#fca5a5' : '#94a3b8'}
+                    fill={isMriBlocked ? '#fca5a5' : isPatientHere ? '#cbd5e1' : '#64748b'}
                     fontSize="7.8"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -699,12 +732,12 @@ export const NetworkMap: React.FC = () => {
               transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <circle cx="0" cy="0" r="14" fill="#10b981" className="avatar-pulse" />
+            <circle cx="0" cy="0" r="14" fill="#38bdf8" className="avatar-pulse" />
             <circle
               cx="0"
               cy="0"
               r="11"
-              fill="#10b981"
+              fill="#38bdf8"
               stroke="#ffffff"
               strokeWidth="2"
               filter="url(#glow)"
@@ -713,7 +746,7 @@ export const NetworkMap: React.FC = () => {
               x="0"
               y="3.5"
               textAnchor="middle"
-              fill="#022c22"
+              fill="#082f49"
               fontSize="9"
               fontWeight="800"
             >
@@ -724,9 +757,9 @@ export const NetworkMap: React.FC = () => {
 
         {/* Clicked Node Info Popover */}
         {selectedNodeInfo && (
-          <div className="mt-1.5 rounded-lg bg-slate-950/90 border border-sky-500/40 px-2.5 py-2 text-[11px] flex items-start justify-between gap-2">
+          <div className="mt-1.5 rounded-lg bg-slate-950/90 border border-slate-700 px-2.5 py-2 text-[11px] flex items-start justify-between gap-2">
             <div>
-              <div className="font-bold text-sky-300">
+              <div className="font-bold text-white">
                 {selectedNodeInfo.label}{' '}
                 <span className="font-mono text-slate-400 font-normal">
                   ({selectedNodeInfo.sublabel})
@@ -746,21 +779,21 @@ export const NetworkMap: React.FC = () => {
       </div>
 
       {/* Protocol Legend */}
-      <div className="shrink-0 px-3 py-2 border-t border-slate-800 bg-slate-950/80 grid grid-cols-2 gap-1.5 text-[10px] font-medium">
-        <div className="flex items-center gap-1.5 text-emerald-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+      <div className="shrink-0 px-3 py-2 border-t border-slate-800 bg-slate-950/90 grid grid-cols-2 gap-1.5 text-[10px] font-medium text-slate-400">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-500" />
           HL7v2 (ADT / ORM / ORU)
         </div>
-        <div className="flex items-center gap-1.5 text-sky-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-sky-400" />
           DICOM DIMSE (C-FIND/STORE)
         </div>
-        <div className="flex items-center gap-1.5 text-purple-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-purple-500" />
           FHIR / DICOMweb (REST)
         </div>
-        <div className="flex items-center gap-1.5 text-orange-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-orange-500" />
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-orange-500" />
           IHE XDS.b / PIXm / KMEHR
         </div>
       </div>

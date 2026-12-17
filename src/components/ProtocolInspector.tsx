@@ -5,11 +5,11 @@ import { useJourney } from '../context/JourneyContext';
 import { FieldAnnotation, ProtocolType, WireMessage } from '../types/journey';
 import { PayloadHighlighter } from './PayloadHighlighter';
 
-const PROTOCOL_BADGE: Record<ProtocolType, string> = {
-  hl7v2: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-  dicom: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-  fhir: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-  xds: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+const PROTOCOL_DOT: Record<ProtocolType, string> = {
+  hl7v2: 'bg-emerald-500',
+  dicom: 'bg-sky-400',
+  fhir: 'bg-purple-500',
+  xds: 'bg-orange-500',
 };
 
 export const ProtocolInspector: React.FC = () => {
@@ -45,9 +45,9 @@ export const ProtocolInspector: React.FC = () => {
   return (
     <section className="flex flex-col h-full bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-900/90 gap-2">
+      <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-950/80 gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
+          <Terminal className="w-4 h-4 text-slate-400 shrink-0" />
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200 truncate">
             {t(lang, 'inspectorTitle')}
           </h2>
@@ -58,7 +58,7 @@ export const ProtocolInspector: React.FC = () => {
             type="button"
             onClick={() => setScope('step')}
             className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
-              scope === 'step' ? 'bg-slate-800 text-sky-300' : 'text-slate-400 hover:text-slate-200'
+              scope === 'step' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             {t(lang, 'thisStep')} ({currentStepMessages.length})
@@ -67,7 +67,7 @@ export const ProtocolInspector: React.FC = () => {
             type="button"
             onClick={() => setScope('all')}
             className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
-              scope === 'all' ? 'bg-slate-800 text-sky-300' : 'text-slate-400 hover:text-slate-200'
+              scope === 'all' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             {t(lang, 'allFired')} ({allFiredMessages.length})
@@ -78,7 +78,7 @@ export const ProtocolInspector: React.FC = () => {
       {/* Message Cards List */}
       <div className="shrink-0 max-h-44 overflow-y-auto p-2 space-y-1.5 border-b border-slate-800 bg-slate-950/40">
         {visibleMessages.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-700/80 p-3 text-center text-xs text-slate-400">
+          <div className="rounded-lg border border-dashed border-slate-800 p-3 text-center text-xs text-slate-500">
             {t(lang, 'waitingTraffic')}
           </div>
         ) : (
@@ -90,8 +90,8 @@ export const ProtocolInspector: React.FC = () => {
                 onClick={() => setSelectedMessageId(msg.id)}
                 className={`rounded-lg border px-2.5 py-2 transition-all cursor-pointer ${
                   selected
-                    ? 'bg-slate-800/95 border-sky-400/70 shadow-sm shadow-sky-500/15'
-                    : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
+                    ? 'bg-slate-800/90 border-slate-500'
+                    : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -101,12 +101,9 @@ export const ProtocolInspector: React.FC = () => {
                         S{msg.stepId}
                       </span>
                     )}
-                    <span
-                      className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border truncate ${
-                        PROTOCOL_BADGE[msg.protocol]
-                      }`}
-                    >
-                      {msg.typeLabel}
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded border border-slate-700 bg-slate-950 text-slate-200 truncate">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${PROTOCOL_DOT[msg.protocol]}`} />
+                      <span className="truncate">{msg.typeLabel}</span>
                     </span>
                   </div>
                   <button
@@ -116,7 +113,7 @@ export const ProtocolInspector: React.FC = () => {
                       replayMessage(msg);
                     }}
                     title="Replay packet on Network Map"
-                    className="p-1 rounded bg-slate-950/80 hover:bg-sky-500/20 text-slate-300 hover:text-sky-300 border border-slate-700 cursor-pointer shrink-0"
+                    className="p-1 rounded bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700 cursor-pointer shrink-0"
                   >
                     <Play className="w-2.5 h-2.5" />
                   </button>
@@ -140,7 +137,7 @@ export const ProtocolInspector: React.FC = () => {
       <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
         {!activeMessage ? (
           <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs px-4">
-            <Terminal className="w-8 h-8 mb-2 opacity-30" />
+            <Terminal className="w-8 h-8 mb-2 opacity-25" />
             <p>
               {lang === 'nl'
                 ? `Stap ${currentStep}: klik een actie links in het ziekenhuisscherm om de live protocol-payload te inspecteren.`
@@ -154,7 +151,7 @@ export const ProtocolInspector: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   {t(lang, 'rawPayload')} · {activeMessage.timestamp}
                 </span>
-                <span className="text-[10px] text-sky-400">
+                <span className="text-[10px] text-slate-400">
                   {activeMessage.annotations.length}{' '}
                   {lang === 'nl' ? 'klikbare velden' : 'clickable fields'}
                 </span>
@@ -167,8 +164,8 @@ export const ProtocolInspector: React.FC = () => {
             </div>
 
             {/* Human-Readable Field Tooltip & Provenance */}
-            <div className="rounded-xl border border-slate-700/80 bg-slate-950/80 p-3">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-2">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                 <Info className="w-3.5 h-3.5" />
                 <span>{t(lang, 'fieldDetails')}</span>
               </div>
@@ -176,14 +173,14 @@ export const ProtocolInspector: React.FC = () => {
               {selectedAnnotation ? (
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-mono font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+                    <span className="font-mono font-bold text-slate-200 bg-slate-900 border border-slate-700 px-2 py-0.5 rounded">
                       {selectedAnnotation.fieldCode}
                     </span>
                     <span className="font-semibold text-white">
                       {selectedAnnotation.label}
                     </span>
                   </div>
-                  <div className="font-mono text-[11px] bg-slate-900 border border-slate-800 rounded px-2 py-1 text-emerald-300 break-all">
+                  <div className="font-mono text-[11px] bg-slate-900 border border-slate-800 rounded px-2 py-1 text-slate-200 break-all">
                     {selectedAnnotation.value}
                   </div>
                   <p className="text-slate-300 leading-relaxed">
@@ -210,8 +207,8 @@ export const ProtocolInspector: React.FC = () => {
                       onClick={() => setSelectedAnnotation(ann)}
                       className={`text-[10px] font-mono px-1.5 py-0.5 rounded border cursor-pointer ${
                         selectedAnnotation?.id === ann.id
-                          ? 'bg-sky-500/25 border-sky-400 text-sky-200'
-                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                          ? 'bg-slate-800 border-slate-500 text-white'
+                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                       }`}
                     >
                       {ann.fieldCode}

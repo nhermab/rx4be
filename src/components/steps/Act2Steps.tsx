@@ -95,9 +95,9 @@ export const Step3RxChallenge: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
       {/* IT Spec Sheet Sidebar */}
-      <div className="rounded-xl bg-slate-950 border border-amber-500/40 p-3 text-xs space-y-2.5">
-        <div className="flex items-center gap-1.5 font-bold text-amber-300">
-          <Wrench className="w-4 h-4" />
+      <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs space-y-2.5">
+        <div className="flex items-center gap-1.5 font-bold text-slate-200">
+          <Wrench className="w-4 h-4 text-slate-400" />
           <span>UZ Leuven IT Spec Sheet</span>
         </div>
         <p className="text-[11px] text-slate-400">
@@ -105,19 +105,19 @@ export const Step3RxChallenge: React.FC = () => {
             ? 'Vind de 3 fouten in het RX-toestel en verifieer beide verbindingen met C-ECHO:'
             : 'Find the 3 faults in the RX modality config and verify both links via C-ECHO:'}
         </p>
-        <div className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 font-mono text-[11px] space-y-1.5">
+        <div className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 font-mono text-[11px] space-y-1.5 text-slate-300">
           <div>
-            <span className="text-slate-400">Local AE: </span>
-            <span className="text-sky-300">UZL_RX_RM02</span>
+            <span className="text-slate-500">Local AE: </span>
+            <span className="text-white font-semibold">UZL_RX_RM02</span>
           </div>
           <div className="border-t border-slate-800 pt-1.5">
-            <div className="text-emerald-300 font-bold">MWL Server (RIS):</div>
+            <div className="text-white font-bold">MWL Server (RIS):</div>
             <div>IP: 10.42.10.20</div>
             <div>Port: 104</div>
             <div>AE: UZL_RIS_MWL</div>
           </div>
           <div className="border-t border-slate-800 pt-1.5">
-            <div className="text-sky-300 font-bold">PACS Archive:</div>
+            <div className="text-white font-bold">PACS Archive:</div>
             <div>IP: 10.42.10.50</div>
             <div>Port: 11112</div>
             <div>AE: UZL_PACS_SCP</div>
@@ -126,17 +126,17 @@ export const Step3RxChallenge: React.FC = () => {
       </div>
 
       {/* Modality Service Console */}
-      <div className="lg:col-span-2 rounded-xl bg-slate-950 border border-slate-700 p-3.5 space-y-3 text-xs">
+      <div className="lg:col-span-2 rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <span className="font-mono font-bold text-slate-200 flex items-center gap-1.5">
-            <Server className="w-4 h-4 text-sky-400" />
+            <Server className="w-4 h-4 text-slate-400" />
             RX Room 2 — DICOM Service Console
           </span>
           <span
-            className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
+            className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${
               mwlOk && pacsOk
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                : 'bg-rose-500/15 text-rose-300 border-rose-500/40'
             }`}
           >
             {mwlOk && pacsOk ? 'ONLINE (C-ECHO OK)' : 'DICOM ASSOCIATION REJECTED'}
@@ -149,14 +149,14 @@ export const Step3RxChallenge: React.FC = () => {
             type="text"
             value={localAe}
             onChange={(e) => setLocalAe(e.target.value)}
-            className="w-full rounded bg-slate-900 border border-slate-700 px-2.5 py-1 font-mono text-sky-300"
+            className="w-full rounded bg-slate-900 border border-slate-700 px-2.5 py-1 font-mono text-white"
           />
         </label>
 
         {/* MWL Config */}
         <div className="rounded-lg bg-slate-900/90 border border-slate-800 p-2.5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-emerald-300">1. RIS Modality Worklist (MWL)</span>
+            <span className="font-bold text-slate-200">1. RIS Modality Worklist (MWL)</span>
             {mwlOk && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
           </div>
           <div className="grid grid-cols-3 gap-2 font-mono">
@@ -170,7 +170,7 @@ export const Step3RxChallenge: React.FC = () => {
               value={mwlPort}
               onChange={(e) => setMwlPort(e.target.value)}
               placeholder="Port"
-              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-amber-300"
+              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-white"
             />
             <input
               value={mwlAe}
@@ -186,7 +186,11 @@ export const Step3RxChallenge: React.FC = () => {
             <button
               type="button"
               onClick={testMwlEcho}
-              className="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-[11px] cursor-pointer"
+              className={`px-3 py-1 rounded font-bold text-[11px] cursor-pointer ${
+                mwlOk
+                  ? 'bg-slate-800 border border-slate-700 text-slate-400'
+                  : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+              }`}
             >
               Run DICOM C-ECHO (MWL)
             </button>
@@ -196,7 +200,7 @@ export const Step3RxChallenge: React.FC = () => {
         {/* PACS Config */}
         <div className="rounded-lg bg-slate-900/90 border border-slate-800 p-2.5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-sky-300">2. PACS Archive SCP</span>
+            <span className="font-bold text-slate-200">2. PACS Archive SCP</span>
             {pacsOk && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
           </div>
           <div className="grid grid-cols-3 gap-2 font-mono">
@@ -204,7 +208,7 @@ export const Step3RxChallenge: React.FC = () => {
               value={pacsIp}
               onChange={(e) => setPacsIp(e.target.value)}
               placeholder="IP"
-              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-amber-300"
+              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-white"
             />
             <input
               value={pacsPort}
@@ -216,7 +220,7 @@ export const Step3RxChallenge: React.FC = () => {
               value={pacsAe}
               onChange={(e) => setPacsAe(e.target.value)}
               placeholder="AE Title"
-              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-amber-300"
+              className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-white"
             />
           </div>
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -226,7 +230,11 @@ export const Step3RxChallenge: React.FC = () => {
             <button
               type="button"
               onClick={testPacsEcho}
-              className="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-[11px] cursor-pointer"
+              className={`px-3 py-1 rounded font-bold text-[11px] cursor-pointer ${
+                pacsOk
+                  ? 'bg-slate-800 border border-slate-700 text-slate-400'
+                  : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+              }`}
             >
               Run DICOM C-ECHO (PACS)
             </button>
@@ -255,17 +263,25 @@ export const Step4RxAcquire: React.FC = () => {
       {/* Worklist Query Section */}
       <div className="rounded-xl bg-slate-950/85 border border-slate-800 p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-xs font-bold text-sky-300 font-mono">
+          <span className="text-xs font-bold text-slate-200 font-mono">
             RX Modality Console (UZL_RX_RM02)
           </span>
           <button
             type="button"
             onClick={() => triggerMessages(4, ['cfind_mwl'])}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs cursor-pointer ${
+              cfindDone
+                ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+            }`}
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>
-              {lang === 'nl' ? 'Vernieuw Werklijst (C-FIND)' : 'Refresh Worklist (C-FIND)'}
+              {cfindDone
+                ? 'Worklist Loaded ✓'
+                : lang === 'nl'
+                ? 'Vernieuw Werklijst (C-FIND)'
+                : 'Refresh Worklist (C-FIND)'}
             </span>
           </button>
         </div>
@@ -290,7 +306,7 @@ export const Step4RxAcquire: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                <tr className="bg-sky-500/15 text-slate-100">
+                <tr className="bg-slate-900/90 text-slate-100">
                   <td className="px-2.5 py-2 font-semibold">
                     {state.patient.lastName.toUpperCase()}, {state.patient.firstName}
                   </td>
@@ -300,7 +316,7 @@ export const Step4RxAcquire: React.FC = () => {
                   <td className="px-2.5 py-2 font-mono">
                     <ContinuityValue category="order">{state.clinical.rxAccession}</ContinuityValue>
                   </td>
-                  <td className="px-2.5 py-2 font-mono text-sky-300">RX_ORBIT (DX)</td>
+                  <td className="px-2.5 py-2 font-mono text-slate-200">RX_ORBIT (DX)</td>
                 </tr>
               )}
             </tbody>
@@ -314,7 +330,7 @@ export const Step4RxAcquire: React.FC = () => {
           {exposed ? (
             <OrbitXrayVisual showAnnotation={false} />
           ) : (
-            <div className="h-44 rounded-lg border border-dashed border-slate-700 bg-slate-950 flex flex-col items-center justify-center text-xs text-slate-500 p-4 text-center">
+            <div className="h-44 rounded-lg border border-dashed border-slate-800 bg-slate-950 flex flex-col items-center justify-center text-xs text-slate-500 p-4 text-center">
               <span>
                 {lang === 'nl'
                   ? 'Selecteer patiënt uit MWL en klik op "Expose / Acquire RX"'
@@ -329,7 +345,7 @@ export const Step4RxAcquire: React.FC = () => {
             <div className="font-bold text-slate-200">Acquisition &amp; PACS Transfer</div>
             <div className="font-mono text-[11px] text-slate-400">
               StudyUID:{' '}
-              <ContinuityValue category="order" className="text-amber-300 break-all">
+              <ContinuityValue category="order" className="break-all">
                 {state.clinical.rxStudyUid}
               </ContinuityValue>
             </div>
@@ -345,7 +361,13 @@ export const Step4RxAcquire: React.FC = () => {
               type="button"
               disabled={!cfindDone}
               onClick={() => setExposed(true)}
-              className="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold cursor-pointer disabled:cursor-not-allowed"
+              className={`w-full py-2 px-3 rounded-lg font-bold cursor-pointer disabled:cursor-not-allowed ${
+                exposed
+                  ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                  : cfindDone
+                  ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                  : 'bg-slate-900 text-slate-600 border border-slate-800'
+              }`}
             >
               {exposed ? 'RX Acquired ✓' : 'Expose / Acquire RX'}
             </button>
@@ -353,7 +375,13 @@ export const Step4RxAcquire: React.FC = () => {
               type="button"
               disabled={!exposed}
               onClick={() => triggerMessages(4, ['cstore_rx'])}
-              className="w-full py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-40 text-slate-950 font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+              className={`w-full py-2 px-3 rounded-lg font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed ${
+                cstoreDone
+                  ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                  : exposed
+                  ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                  : 'bg-slate-900 text-slate-600 border border-slate-800'
+              }`}
             >
               <UploadCloud className="w-4 h-4" />
               <span>{cstoreDone ? 'Sent to PACS ✓' : 'Send to PACS (C-STORE)'}</span>
@@ -386,12 +414,12 @@ export const Step5RadiologistReport: React.FC = () => {
       {/* PACS Diagnostic Viewer */}
       <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-sky-300">PACS Diagnostic Viewer</span>
+          <span className="font-bold text-slate-200">PACS Diagnostic Viewer</span>
           <div className="flex gap-1.5">
             <button
               type="button"
               onClick={() => setZoomed((z) => !z)}
-              className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 inline-flex items-center gap-1 cursor-pointer"
+              className="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 inline-flex items-center gap-1 cursor-pointer"
             >
               <ZoomIn className="w-3 h-3" />
               Zoom
@@ -399,7 +427,7 @@ export const Step5RadiologistReport: React.FC = () => {
             <button
               type="button"
               onClick={() => setInverted((i) => !i)}
-              className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 cursor-pointer"
+              className="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 cursor-pointer"
             >
               Invert W/L
             </button>
@@ -412,8 +440,8 @@ export const Step5RadiologistReport: React.FC = () => {
       <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-col justify-between gap-2.5 text-xs">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-emerald-300">RIS on Web — {state.staff.radiologist}</span>
-            <ContinuityValue category="order" className="font-mono text-[10px] text-amber-300">
+            <span className="font-bold text-slate-200">RIS on Web — {state.staff.radiologist}</span>
+            <ContinuityValue category="order" className="font-mono text-[10px]">
               {state.clinical.rxAccession}
             </ContinuityValue>
           </div>
@@ -422,7 +450,7 @@ export const Step5RadiologistReport: React.FC = () => {
             rows={4}
             value={reportText}
             onChange={(e) => setReportText(e.target.value)}
-            className="w-full rounded-lg bg-slate-900 border border-rose-500/40 p-2 text-rose-100 text-xs focus:outline-none focus:border-rose-400"
+            className="w-full rounded-lg bg-slate-900 border border-rose-500/45 p-2 text-rose-100 text-xs focus:outline-none focus:border-rose-400"
           />
 
           {done && (
@@ -436,7 +464,7 @@ export const Step5RadiologistReport: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowGpPreview((v) => !v)}
-                className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white underline underline-offset-2 cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>
@@ -446,11 +474,11 @@ export const Step5RadiologistReport: React.FC = () => {
                 </span>
               </button>
               {showGpPreview && (
-                <div className="rounded-lg bg-slate-900 border border-sky-500/40 p-2 text-[11px] text-slate-200">
-                  <div className="font-bold text-sky-300">PACSonWEB GP Portal</div>
+                <div className="rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-slate-200">
+                  <div className="font-bold text-white">PACSonWEB GP Portal</div>
                   <div>
                     Patiënt {state.patient.firstName} {state.patient.lastName} · RX Schedel/Orbita
-                    beschikbaar met rode melding: <span className="text-rose-300">Metaalsplinter</span>.
+                    beschikbaar met melding: <span className="text-rose-300 font-semibold">Metaalsplinter</span>.
                   </div>
                 </div>
               )}
@@ -463,8 +491,8 @@ export const Step5RadiologistReport: React.FC = () => {
           onClick={handleFinalize}
           className={`w-full py-2 px-3 rounded-lg font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer ${
             done
-              ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-200'
-              : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+              ? 'bg-slate-900 border border-slate-700 text-slate-400'
+              : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
           }`}
         >
           <FileSignature className="w-4 h-4" />
