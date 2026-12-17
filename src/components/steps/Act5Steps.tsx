@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle2, FileText, Film, Image as ImageIcon, Smartphone } from 'lucide-react';
 import { useJourney } from '../../context/JourneyContext';
+import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { EndoscopicSurgeryVisual, OrbitXrayVisual } from '../visuals/MedicalVisuals';
 
@@ -29,7 +30,7 @@ export const Step10MynexuzMedia: React.FC = () => {
           <span>mynexuzhealth</span>
         </div>
         <ContinuityValue category="identity" className="font-mono text-[10px]">
-          {state.patient.firstName} {state.patient.lastName}
+          {formatPatientFullName(state.patient)}
         </ContinuityValue>
       </div>
 

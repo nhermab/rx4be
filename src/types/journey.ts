@@ -32,6 +32,7 @@ export type MapNodeId =
   | 'h2_pacs';
 
 export interface PatientState {
+  honorific: string;
   firstName: string;
   lastName: string;
   dob: string; // YYYYMMDD

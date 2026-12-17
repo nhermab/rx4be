@@ -1,9 +1,14 @@
-import { ActDefinition, GlobalState, StepDefinition } from '../types/journey';
+import { ActDefinition, GlobalState, PatientState, StepDefinition } from '../types/journey';
+
+export function formatPatientFullName(patient: PatientState): string {
+  return [patient.honorific, patient.firstName, patient.lastName].filter(Boolean).join(' ');
+}
 
 export const DEFAULT_STATE: GlobalState = {
   patient: {
-    firstName: 'Jan',
-    lastName: 'Peeters',
+    honorific: '',
+    firstName: 'Nick',
+    lastName: 'Hermans',
     dob: '19940514',
     sex: 'M',
     insz: '94.05.14-123.45',
@@ -34,10 +39,11 @@ export const DEFAULT_STATE: GlobalState = {
 
 export const STUDENT_PRESETS: Array<{ label: string; patch: Partial<GlobalState['patient']> }> = [
   {
-    label: 'Jan Peeters (Default)',
+    label: 'Nick Hermans (Default)',
     patch: {
-      firstName: 'Jan',
-      lastName: 'Peeters',
+      honorific: '',
+      firstName: 'Nick',
+      lastName: 'Hermans',
       dob: '19940514',
       sex: 'M',
       insz: '94.05.14-123.45',
@@ -47,6 +53,7 @@ export const STUDENT_PRESETS: Array<{ label: string; patch: Partial<GlobalState[
   {
     label: 'Lotte Janssens',
     patch: {
+      honorific: '',
       firstName: 'Lotte',
       lastName: 'Janssens',
       dob: '20030921',
@@ -58,6 +65,7 @@ export const STUDENT_PRESETS: Array<{ label: string; patch: Partial<GlobalState[
   {
     label: 'Bram Maes',
     patch: {
+      honorific: '',
       firstName: 'Bram',
       lastName: 'Maes',
       dob: '20021108',
@@ -109,7 +117,7 @@ export const ACTS: ActDefinition[] = [
 
 export function buildSteps(state: GlobalState): StepDefinition[] {
   const { patient, staff, clinical } = state;
-  const fullName = `${patient.firstName} ${patient.lastName}`;
+  const fullName = formatPatientFullName(patient);
   const hosp2 = clinical.hospital2Name;
 
   return [
@@ -117,8 +125,8 @@ export function buildSteps(state: GlobalState): StepDefinition[] {
       id: 1,
       actId: 1,
       title: {
-        nl: 'Het Incident & Inschrijvingen (eID + eHealth IC)',
-        en: 'The Incident & Registration Desk (eID + eHealth Consent)',
+        nl: 'Het Incident & Inschrijvingen (eID → ADT^A04 → eHealth IC → SumEHR)',
+        en: 'The Incident & Registration Desk (eID → ADT^A04 → eHealth IC → SumEHR)',
       },
       shortTitle: { nl: 'Inschrijving & eID', en: 'Registration & eID' },
       locationLabel: {
@@ -127,17 +135,17 @@ export function buildSteps(state: GlobalState): StepDefinition[] {
       },
       patientNode: 'uzl_reg',
       narrative: {
-        nl: `Na het slijpen van metaal thuis voelt ${fullName} een scherpe pijn in het rechteroog ("${clinical.reasonForVisit}"). Aan de balie Inschrijvingen van UZ Leuven leest de bediende de eID in, haalt het SumEHR van ${patient.gpName} op via Vitalink/eHealth en vraagt het eHealth Informed Consent (IC).`,
-        en: `After grinding metal at home, ${fullName} feels sharp eye pain ("${clinical.reasonForVisit}"). At UZ Leuven registration, the clerk reads their Belgian eID card, retrieves the GP's SumEHR from ${patient.gpName} via Vitalink/eHealth, and registers eHealth Informed Consent (IC).`,
+        nl: `Na het slijpen van metaal thuis voelt ${fullName} een scherpe pijn in het rechteroog ("${clinical.reasonForVisit}"). Aan Inschrijvingen: (1) lees eerst de eID-chip en stuur ADT^A04 naar de deelsystemen, (2) registreer pas daarna het eHealth Informed Consent (IC), (3) haal vervolgens met actieve IC het GP SumEHR op uit de eHealth-kluis, en (4) werk de patiëntnaam bij naar "Markies Nick Hermans" (ADT^A08).`,
+        en: `After grinding metal at home, ${fullName} feels sharp eye pain ("${clinical.reasonForVisit}"). At Registration: (1) load the Belgian eID chip first to broadcast ADT^A04, (2) register eHealth Informed Consent (IC), (3) only then query the eHealth Vault/Vitalink for the GP SumEHR, and (4) update the patient with their real honorific "Markies Nick Hermans" (ADT^A08).`,
       },
       continuityCallout: {
         categories: ['identity'],
         text: {
-          nl: `PID-3 koppelt het lokale ziekenhuisnummer (${patient.uzlPid}) aan het nationale INSZ (${patient.insz}). Die brug maakt latere ziekenhuisoverschrijdende deling mogelijk.`,
-          en: `PID-3 binds the local hospital ID (${patient.uzlPid}) to the national Belgian INSZ (${patient.insz}). That binding unlocks cross-hospital sharing later.`,
+          nl: `PID-3 koppelt het lokale ziekenhuisnummer (${patient.uzlPid}) aan het nationale INSZ (${patient.insz}). Zonder voorafgaande ADT^A04 en eHealth IC kan er geen data uit de Belgische eHealth-kluis worden opgehaald.`,
+          en: `PID-3 binds the local hospital ID (${patient.uzlPid}) to the national Belgian INSZ (${patient.insz}). Without ADT^A04 registration and active eHealth IC first, no eHealth Vault/Hub data can be retrieved.`,
         },
       },
-      requiredTriggers: ['sumehr', 'consent', 'adt_a04'],
+      requiredTriggers: ['adt_a04', 'consent', 'sumehr', 'adt_a08_update'],
     },
     {
       id: 2,

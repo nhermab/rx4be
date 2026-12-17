@@ -75,6 +75,16 @@ export const PatientEditModal: React.FC = () => {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label className="space-y-1">
+                <span className="text-slate-400">Honorific (Aanspreektitel)</span>
+                <input
+                  type="text"
+                  placeholder="Markies"
+                  value={patient.honorific}
+                  onChange={(e) => updatePatient({ honorific: e.target.value })}
+                  className="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-slate-400"
+                />
+              </label>
+              <label className="space-y-1">
                 <span className="text-slate-400">First Name</span>
                 <input
                   type="text"

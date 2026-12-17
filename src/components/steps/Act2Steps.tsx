@@ -11,6 +11,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { useJourney } from '../../context/JourneyContext';
+import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { OrbitXrayVisual } from '../visuals/MedicalVisuals';
 
@@ -293,13 +294,14 @@ export const Step4RxAcquire: React.FC = () => {
                 <th className="px-2.5 py-1.5">Patient</th>
                 <th className="px-2.5 py-1.5">PID</th>
                 <th className="px-2.5 py-1.5">AccessionNumber</th>
+                <th className="px-2.5 py-1.5">Referring (0008,0090)</th>
                 <th className="px-2.5 py-1.5">Procedure</th>
               </tr>
             </thead>
             <tbody className="bg-slate-950/60">
               {!cfindDone ? (
                 <tr>
-                  <td colSpan={4} className="px-3 py-4 text-center text-slate-500">
+                  <td colSpan={5} className="px-3 py-4 text-center text-slate-500">
                     {lang === 'nl'
                       ? 'Werklijst leeg — klik op "Vernieuw Werklijst (C-FIND)".'
                       : 'Worklist empty — click "Refresh Worklist (C-FIND)".'}
@@ -315,6 +317,9 @@ export const Step4RxAcquire: React.FC = () => {
                   </td>
                   <td className="px-2.5 py-2 font-mono">
                     <ContinuityValue category="order">{state.clinical.rxAccession}</ContinuityValue>
+                  </td>
+                  <td className="px-2.5 py-2 text-slate-300">
+                    {state.patient.gpName.split('(')[0].trim()}
                   </td>
                   <td className="px-2.5 py-2 font-mono text-slate-200">RX_ORBIT (DX)</td>
                 </tr>
@@ -477,7 +482,7 @@ export const Step5RadiologistReport: React.FC = () => {
                 <div className="rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-slate-200">
                   <div className="font-bold text-white">PACSonWEB GP Portal</div>
                   <div>
-                    Patiënt {state.patient.firstName} {state.patient.lastName} · RX Schedel/Orbita
+                    Patiënt {formatPatientFullName(state.patient)} · RX Schedel/Orbita
                     beschikbaar met melding: <span className="text-rose-300 font-semibold">Metaalsplinter</span>.
                   </div>
                 </div>

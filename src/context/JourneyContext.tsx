@@ -217,6 +217,7 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const def = steps[currentStep - 1];
     if (!def) return;
     if (currentStep === 1) {
+      updatePatient({ honorific: state.patient.honorific.trim() || 'Markies' });
       updateClinical({ ehealthConsent: true });
     }
     if (currentStep === 5 || currentStep >= 13) {
@@ -224,7 +225,7 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
     setAutoSolveSignal((prev) => ({ stepId: currentStep, nonce: prev.nonce + 1 }));
     triggerMessages(currentStep, def.requiredTriggers);
-  }, [currentStep, steps, triggerMessages, updateClinical]);
+  }, [currentStep, state.patient.honorific, steps, triggerMessages, updateClinical, updatePatient]);
 
   const resetAll = useCallback((openEditAfter = false) => {
     setState(DEFAULT_STATE);

@@ -5,10 +5,13 @@ import {
   CreditCard,
   FileCheck2,
   FileText,
+  Lock,
   ShieldCheck,
   Stethoscope,
+  UserCheck,
 } from 'lucide-react';
 import { useJourney } from '../../context/JourneyContext';
+import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { EyePhotoVisual } from '../visuals/MedicalVisuals';
 
@@ -24,38 +27,53 @@ export const Step1Registration: React.FC = () => {
     autoSolveSignal,
   } = useJourney();
 
-  const [eidRead, setEidRead] = useState(false);
   const [showLegalModal, setShowLegalModal] = useState(false);
 
-  const sumehrDone = isTriggered(1, 'sumehr');
   const adtDone = isTriggered(1, 'adt_a04');
+  const consentDone = isTriggered(1, 'consent');
+  const canFetchSumehr = consentDone && state.clinical.ehealthConsent;
+  const sumehrDone = isTriggered(1, 'sumehr');
+  const updateDone = isTriggered(1, 'adt_a08_update');
 
   useEffect(() => {
     if (autoSolveSignal.stepId === 1 && autoSolveSignal.nonce > 0) {
-      setEidRead(true);
+      // Context auto-solve already sets honorific + consent + all 4 triggers
     }
   }, [autoSolveSignal]);
 
-  const handleReadEid = () => {
-    setEidRead(true);
+  // Step 1.1: Load Belgian eID chip -> sends HL7v2 ADT^A04 first!
+  const handleReadEidAndSendAdt = () => {
+    triggerMessages(1, ['adt_a04']);
   };
 
+  // Step 1.2: Register eHealth Informed Consent (requires ADT^A04 first)
+  const handleSignConsent = () => {
+    if (!adtDone) return;
+    updateClinical({ ehealthConsent: true });
+    triggerMessages(1, ['consent']);
+  };
+
+  // Step 1.3: Query GP SumEHR from Vitalink / eHealth Vault (requires active IC first)
   const handleQuerySumEhr = () => {
-    if (!eidRead) setEidRead(true);
+    if (!canFetchSumehr) return;
     triggerMessages(1, ['sumehr']);
   };
 
-  const handleSignConsent = () => {
-    if (!eidRead) setEidRead(true);
-    updateClinical({ ehealthConsent: true });
-    triggerMessages(1, ['consent', 'adt_a04']);
+  // Step 1.4: Update patient with real honorific "Markies Nick Hermans" (ADT^A08)
+  const handleUpdateHonorific = () => {
+    if (!sumehrDone) return;
+    const nextHonorific = state.patient.honorific.trim() || 'Markies';
+    updatePatient({ honorific: nextHonorific });
+    triggerMessages(1, ['adt_a08_update']);
   };
+
+  const previewTargetName = `${state.patient.honorific.trim() || 'Markies'} ${state.patient.firstName} ${state.patient.lastName}`;
 
   return (
     <div className="space-y-3">
-      {/* KWS Registration Header */}
+      {/* KWS Registration Header + Step 1.1 Load eID Chip */}
       <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5">
-        <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800">
+        <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800 flex-wrap">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200 font-mono text-[11px] font-bold">
               KWS · UZ Leuven
@@ -66,28 +84,40 @@ export const Step1Registration: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={handleReadEid}
+            onClick={handleReadEidAndSendAdt}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-              eidRead
+              adtDone
                 ? 'bg-slate-900 border-slate-700 text-slate-400'
                 : 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
             <span>
-              {eidRead
+              {adtDone
                 ? lang === 'nl'
-                  ? 'eID-Chip Ingelezen ✓'
-                  : 'eID Chip Read ✓'
+                  ? '1. eID-Chip Ingelezen & ADT^A04 Verzonden ✓'
+                  : '1. eID Chip Loaded & ADT^A04 Sent ✓'
                 : lang === 'nl'
-                ? 'Lees Belgische eID-Kaart'
-                : 'Insert Belgian eID Card'}
+                ? '1. Lees Belgische eID-Chip (ADT^A04)'
+                : '1. Load eID Chip (ADT^A04)'}
             </span>
           </button>
         </div>
 
         {/* Editable Global Patient Fields */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <label className="space-y-1">
+            <span className="text-[11px] text-slate-400">
+              {lang === 'nl' ? 'Aanspreektitel / Honorific' : 'Honorific Prefix'}
+            </span>
+            <input
+              type="text"
+              placeholder="Markies"
+              value={state.patient.honorific}
+              onChange={(e) => updatePatient({ honorific: e.target.value })}
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-slate-400"
+            />
+          </label>
           <label className="space-y-1">
             <span className="text-[11px] text-slate-400">
               {lang === 'nl' ? 'Voornaam' : 'First Name'}
@@ -124,7 +154,7 @@ export const Step1Registration: React.FC = () => {
               className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </label>
-          <label className="space-y-1">
+          <label className="space-y-1 sm:col-span-2">
             <span className="text-[11px] text-slate-400">
               {lang === 'nl' ? 'Behandelend Oogarts' : 'Attending Ophthalmologist'}
             </span>
@@ -135,7 +165,7 @@ export const Step1Registration: React.FC = () => {
               className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-white focus:outline-none focus:border-slate-400"
             />
           </label>
-          <label className="space-y-1 sm:col-span-2">
+          <label className="space-y-1 sm:col-span-3">
             <span className="text-[11px] text-slate-400 flex items-center gap-2">
               <span>{lang === 'nl' ? 'Reden van bezoek (PV2-3)' : 'Reason for Visit (PV2-3)'}</span>
               <ContinuityValue category="alert" className="text-[10px]">
@@ -152,22 +182,96 @@ export const Step1Registration: React.FC = () => {
         </div>
       </div>
 
-      {/* Step 1 Actions: SumEHR + eHealth Informed Consent */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* GP SumEHR Card */}
+      {/* Strict Sequential Workflow: 2. eHealth IC -> 3. SumEHR -> 4. Honorific Update (ADT^A08) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {/* Step 1.2: eHealth Informed Consent (Requires ADT^A04 first) */}
+        <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
+          <div>
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1">
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-slate-400" />
+                2. eHealth IC
+              </span>
+              {consentDone ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              ) : !adtDone ? (
+                <Lock className="w-3.5 h-3.5 text-slate-500" />
+              ) : null}
+            </div>
+            <p className="text-[11px] text-slate-400">
+              {!adtDone
+                ? lang === 'nl'
+                  ? 'Geblokkeerd: stuur eerst ADT^A04 (Stap 1) zodat de patiënt in KWS geregistreerd staat.'
+                  : 'Locked: send ADT^A04 first (Step 1) before registering Informed Consent.'
+                : lang === 'nl'
+                ? 'Activeert Geïnformeerde Toestemming + Therapeutische Relatie op eHealth.'
+                : 'Registers eHealth Informed Consent + Therapeutic Relationship.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowLegalModal((v) => !v)}
+              className="mt-1 text-[11px] text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer"
+            >
+              {showLegalModal
+                ? lang === 'nl'
+                  ? 'Verberg uitleg'
+                  : 'Hide legal info'
+                : lang === 'nl'
+                ? 'Uitleg IC & Therapeutische Relatie'
+                : 'What is eHealth IC?'}
+            </button>
+            {showLegalModal && (
+              <div className="mt-1.5 rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-slate-300">
+                {lang === 'nl'
+                  ? 'Zonder actieve eHealth Informed Consent (IC) blokkeert de Belgische eHealth-kluis elke toegang tot Vitalink/SumEHR en de Vlaamse eHealth Hub.'
+                  : 'Without active eHealth Informed Consent (IC), the Belgian eHealth Vault blocks any access to Vitalink/SumEHR or the Hub.'}
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
+            disabled={!adtDone}
+            onClick={handleSignConsent}
+            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+              consentDone
+                ? 'bg-slate-900 border-slate-700 text-slate-400'
+                : adtDone
+                ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
+                : 'bg-slate-900 border-slate-800 text-slate-500'
+            }`}
+          >
+            {consentDone
+              ? lang === 'nl'
+                ? 'eHealth IC Actief ✓'
+                : 'eHealth IC Active ✓'
+              : lang === 'nl'
+              ? 'Registreer eHealth IC'
+              : 'Register eHealth IC'}
+          </button>
+        </div>
+
+        {/* Step 1.3: GP SumEHR (Requires Active IC first!) */}
         <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1">
               <span className="flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-slate-400" />
-                Vitalink / SumEHR
+                3. Vitalink SumEHR
               </span>
-              {sumehrDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+              {sumehrDone ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              ) : !canFetchSumehr ? (
+                <Lock className="w-3.5 h-3.5 text-slate-500" />
+              ) : null}
             </div>
             <p className="text-[11px] text-slate-400">
-              {lang === 'nl'
-                ? 'Vraag huisarts-gegevens & allergieën op via het Belgisch eHealth-netwerk (KMEHR).'
-                : 'Fetch GP SumEHR medical summary & allergies over the Belgian eHealth network.'}
+              {!canFetchSumehr
+                ? lang === 'nl'
+                  ? 'Geblokkeerd: je kan de eHealth-kluis/hub niet verbinden zonder actieve IC.'
+                  : 'Blocked: cannot connect to eHealth Vault/Hub without active IC.'
+                : lang === 'nl'
+                ? 'IC is actief! Haal nu het SumEHR van de huisarts op (KMEHR XML).'
+                : 'IC is active! Query the GP SumEHR from Vitalink (KMEHR XML).'}
             </p>
             {sumehrDone && (
               <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] text-slate-200 space-y-0.5">
@@ -178,13 +282,14 @@ export const Step1Registration: React.FC = () => {
           </div>
           <button
             type="button"
+            disabled={!canFetchSumehr}
             onClick={handleQuerySumEhr}
-            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
+            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               sumehrDone
                 ? 'bg-slate-900 border-slate-700 text-slate-400'
-                : eidRead
+                : canFetchSumehr
                 ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
-                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+                : 'bg-slate-900 border-slate-800 text-slate-500'
             }`}
           >
             {sumehrDone
@@ -192,65 +297,57 @@ export const Step1Registration: React.FC = () => {
                 ? 'SumEHR Opgehaald ✓'
                 : 'SumEHR Retrieved ✓'
               : lang === 'nl'
-              ? 'Bevraag Huisarts Info (SumEHR)'
-              : 'Query GP Info (SumEHR)'}
+              ? 'Haal SumEHR op'
+              : 'Query GP SumEHR'}
           </button>
         </div>
 
-        {/* eHealth Informed Consent Card */}
+        {/* Step 1.4: Update Patient Honorific "Markies Nick Hermans" (ADT^A08) */}
         <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col justify-between gap-2.5">
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-slate-400" />
-                eHealth Informed Consent
+                <UserCheck className="w-4 h-4 text-slate-400" />
+                4. Update (ADT^A08)
               </span>
-              {adtDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+              {updateDone ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              ) : !sumehrDone ? (
+                <Lock className="w-3.5 h-3.5 text-slate-500" />
+              ) : null}
             </div>
             <p className="text-[11px] text-slate-400">
               {lang === 'nl'
-                ? 'Activeert Geïnformeerde Toestemming + Therapeutische Relatie en verstuurt ADT^A04.'
-                : 'Activates Informed Consent + Therapeutic Link and broadcasts HL7v2 ADT^A04.'}
+                ? `Werk patiënt bij met echte aanspreektitel naar "${previewTargetName}" via HL7v2 ADT^A08.`
+                : `Update patient with real honorific to "${previewTargetName}" via HL7v2 ADT^A08.`}
             </p>
-            <button
-              type="button"
-              onClick={() => setShowLegalModal((v) => !v)}
-              className="mt-1 text-[11px] text-slate-300 hover:text-white underline underline-offset-2 cursor-pointer"
-            >
-              {showLegalModal
-                ? lang === 'nl'
-                  ? 'Verberg uitleg Therapeutische Relatie'
-                  : 'Hide legal explanation'
-                : lang === 'nl'
-                ? 'Wat is eHealth IC & Therapeutische Relatie?'
-                : 'What is eHealth IC & Therapeutic Link?'}
-            </button>
-            {showLegalModal && (
-              <div className="mt-1.5 rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-slate-300">
-                {lang === 'nl'
-                  ? 'In België mag een extern ziekenhuis jouw data pas opvragen als (1) je eHealth Informed Consent actief staat én (2) er een Therapeutische Relatie (eID-lezing of spoedverklaring) geregistreerd is.'
-                  : 'In Belgium, another hospital may query your records only when (1) eHealth Informed Consent is active and (2) a Therapeutic Relationship is established.'}
+            {updateDone && (
+              <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] font-mono text-slate-200">
+                <ContinuityValue category="identity">
+                  {formatPatientFullName(state.patient)}
+                </ContinuityValue>
               </div>
             )}
           </div>
           <button
             type="button"
-            onClick={handleSignConsent}
-            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition-all ${
-              adtDone
+            disabled={!sumehrDone}
+            onClick={handleUpdateHonorific}
+            className={`w-full py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+              updateDone
                 ? 'bg-slate-900 border-slate-700 text-slate-400'
                 : sumehrDone
                 ? 'bg-sky-500 hover:bg-sky-400 border-sky-400 text-slate-950'
-                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+                : 'bg-slate-900 border-slate-800 text-slate-500'
             }`}
           >
-            {adtDone
+            {updateDone
               ? lang === 'nl'
-                ? 'eHealth IC Actief & ADT^A04 Verzonden ✓'
-                : 'eHealth IC Signed & ADT^A04 Sent ✓'
+                ? 'Naam Bijgewerkt (ADT^A08) ✓'
+                : 'Name Updated (ADT^A08) ✓'
               : lang === 'nl'
-              ? 'Teken eHealth IC & Registreer (ADT^A04)'
-              : 'Sign eHealth IC & Register (ADT^A04)'}
+              ? `Update → ${previewTargetName}`
+              : `Update → ${previewTargetName}`}
           </button>
         </div>
       </div>
@@ -280,9 +377,9 @@ export const Step2ConsultAndPhoto: React.FC = () => {
 
           <div className="mt-2 rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-slate-400">PatientID:</span>
+              <span className="text-slate-400">Patient:</span>
               <ContinuityValue category="identity" className="font-mono">
-                {state.patient.uzlPid}
+                {formatPatientFullName(state.patient)} ({state.patient.uzlPid})
               </ContinuityValue>
             </div>
             <div className="flex justify-between">
@@ -323,9 +420,17 @@ export const Step2ConsultAndPhoto: React.FC = () => {
           </div>
 
           <div className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 text-xs space-y-1.5">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span className="text-slate-400">Aanvrager:</span>
-              <span className="text-white font-medium">{state.staff.ophthalmologist}</span>
+              <span className="text-white font-medium text-right">{state.staff.ophthalmologist}</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-400">
+                {lang === 'nl' ? 'Verwijzend GP (PV1-8/OBR-28):' : 'Referring GP (PV1-8/OBR-28):'}
+              </span>
+              <span className="text-slate-200 font-medium text-right truncate max-w-[210px]">
+                {state.patient.gpName.split('(')[0].trim()}
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Onderzoek:</span>

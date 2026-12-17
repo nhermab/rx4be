@@ -11,6 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useJourney } from '../../context/JourneyContext';
+import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { KneeCtVisual, OrbitXrayVisual } from '../visuals/MedicalVisuals';
 
@@ -34,7 +35,7 @@ export const Step12MobileCheckIn: React.FC = () => {
         <div className="font-mono text-[11px] text-slate-300">
           Patiënt:{' '}
           <ContinuityValue category="identity">
-            {state.patient.firstName} {state.patient.lastName}
+            {formatPatientFullName(state.patient)}
           </ContinuityValue>
         </div>
       </div>
@@ -460,7 +461,7 @@ export const Step15JourneyRecap: React.FC = () => {
       {viewTab === 'app' && (
         <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
           <div className="font-bold text-white">
-            mynexuzhealth Push Notificatie ({state.patient.firstName})
+            mynexuzhealth Push Notificatie ({formatPatientFullName(state.patient)})
           </div>
           <p className="text-slate-300">
             &ldquo;Nieuw verslag beschikbaar: CT Knie Rechts ({state.staff.radiologist}) — Lichte

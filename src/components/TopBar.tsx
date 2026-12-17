@@ -10,7 +10,7 @@ import {
   Wrench,
   Check,
 } from 'lucide-react';
-import { ACTS } from '../data/defaults';
+import { ACTS, formatPatientFullName } from '../data/defaults';
 import { t } from '../data/i18n';
 import { useJourney } from '../context/JourneyContext';
 import { ContinuityCategory } from '../types/journey';
@@ -172,7 +172,7 @@ export const TopBar: React.FC = () => {
           title={t(lang, 'editVariables')}
         >
           <span className="font-semibold text-white">
-            {patient.firstName} {patient.lastName}
+            {formatPatientFullName(patient)}
           </span>
           <span className="text-slate-600">·</span>
           <span className="font-mono text-slate-300 text-[11px]">INSZ {patient.insz}</span>

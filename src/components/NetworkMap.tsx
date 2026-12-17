@@ -4,9 +4,35 @@ import { t } from '../data/i18n';
 import { useJourney } from '../context/JourneyContext';
 import { MapNodeId, ProtocolType } from '../types/journey';
 
+type NodeIconKind =
+  | 'wrench'
+  | 'home'
+  | 'phone'
+  | 'stethoscope'
+  | 'idcard'
+  | 'eye'
+  | 'desk'
+  | 'xray'
+  | 'magnet'
+  | 'ct'
+  | 'server'
+  | 'list'
+  | 'database'
+  | 'bridge'
+  | 'shield'
+  | 'cloud'
+  | 'cross'
+  | 'pulse'
+  | 'bed'
+  | 'video'
+  | 'flask';
+
 interface NodeCoord {
   x: number;
   y: number;
+  w: number;
+  h: number;
+  icon: NodeIconKind;
   label: string;
   sublabel?: string;
   kind: 'room' | 'server' | 'external';
@@ -14,10 +40,13 @@ interface NodeCoord {
 }
 
 const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
-  // Zone 1: Home
+  // Zone 1: Home / Workshop (x=10..308, y=10..102)
   home_workshop: {
-    x: 68,
-    y: 58,
+    x: 62,
+    y: 66,
+    w: 88,
+    h: 52,
+    icon: 'wrench',
     label: 'Werkplaats',
     sublabel: 'Slijpschijf',
     kind: 'room',
@@ -28,7 +57,10 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
   },
   home_living: {
     x: 158,
-    y: 58,
+    y: 66,
+    w: 88,
+    h: 52,
+    icon: 'home',
     label: 'Thuis',
     sublabel: 'Herstel',
     kind: 'room',
@@ -38,10 +70,13 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   patient_phone: {
-    x: 248,
-    y: 58,
+    x: 254,
+    y: 66,
+    w: 88,
+    h: 52,
+    icon: 'phone',
     label: 'Smartphone',
-    sublabel: 'mynexuzhealth',
+    sublabel: 'mynexuz',
     kind: 'external',
     roleDesc: {
       nl: 'mynexuzhealth app: bekijkt RX/OK-video via DICOMweb en boekt via FHIR.',
@@ -49,12 +84,15 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
 
-  // Zone 2: GP Practice
+  // Zone 2: GP Practice (x=316..430, y=10..102)
   gp_practice: {
-    x: 348,
-    y: 58,
+    x: 373,
+    y: 66,
+    w: 98,
+    h: 52,
+    icon: 'stethoscope',
     label: 'Huisarts',
-    sublabel: 'CareConnect / PACSonWEB',
+    sublabel: 'PACSonWEB',
     kind: 'external',
     roleDesc: {
       nl: 'Huisartsenpraktijk: beheert SumEHR op Vitalink en bekijkt beelden via PACSonWEB.',
@@ -62,21 +100,27 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
 
-  // Zone 3: Hospital 1 - UZ Leuven (Rooms top row & middle, Servers bottom)
+  // Zone 3: Hospital 1 - UZ Leuven (x=10..430, y=114..336, divider x=320)
   uzl_reg: {
-    x: 62,
-    y: 168,
-    label: 'Inschrijvingen',
+    x: 66,
+    y: 176,
+    w: 92,
+    h: 54,
+    icon: 'idcard',
+    label: 'Inschrijving',
     sublabel: 'eID + IC',
     kind: 'room',
     roleDesc: {
-      nl: 'Hoofdingang UZ Leuven: leest eID-chip en registreert eHealth Informed Consent.',
-      en: 'UZ Leuven main desk: reads Belgian eID and registers eHealth Informed Consent.',
+      nl: 'Hoofdingang UZ Leuven: leest eID-chip, stuurt ADT^A04 en registreert eHealth IC.',
+      en: 'UZ Leuven main desk: reads Belgian eID, sends ADT^A04, and registers eHealth IC.',
     },
   },
   uzl_ophth: {
-    x: 154,
-    y: 168,
+    x: 166,
+    y: 176,
+    w: 92,
+    h: 54,
+    icon: 'eye',
     label: 'Oogheelkunde',
     sublabel: 'Companion',
     kind: 'room',
@@ -86,8 +130,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_rad_desk: {
-    x: 254,
-    y: 168,
+    x: 266,
+    y: 176,
+    w: 92,
+    h: 54,
+    icon: 'desk',
     label: 'Rad. Balie',
     sublabel: 'Route 214',
     kind: 'room',
@@ -97,8 +144,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_rx: {
-    x: 62,
-    y: 235,
+    x: 66,
+    y: 254,
+    w: 92,
+    h: 54,
+    icon: 'xray',
     label: 'RX Zaal 2',
     sublabel: 'UZL_RX_RM02',
     kind: 'room',
@@ -108,10 +158,13 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_mri: {
-    x: 154,
-    y: 235,
+    x: 166,
+    y: 254,
+    w: 92,
+    h: 54,
+    icon: 'magnet',
     label: 'MRI 3T',
-    sublabel: 'GEBLOKKEERD',
+    sublabel: '3 Tesla',
     kind: 'room',
     roleDesc: {
       nl: '3-Tesla MRI: geblokkeerd wegens metaalsplinter contra-indicatie!',
@@ -119,8 +172,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_ct: {
-    x: 254,
-    y: 235,
+    x: 266,
+    y: 254,
+    w: 92,
+    h: 54,
+    icon: 'ct',
     label: 'CT Zaal 1',
     sublabel: 'UZL_CT_RM01',
     kind: 'room',
@@ -132,8 +188,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
 
   // UZ Leuven Servers
   uzl_kws: {
-    x: 356,
-    y: 158,
+    x: 375,
+    y: 166,
+    w: 94,
+    h: 39,
+    icon: 'server',
     label: 'KWS (HIS)',
     sublabel: 'EMR',
     kind: 'server',
@@ -143,8 +202,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_ris: {
-    x: 356,
-    y: 204,
+    x: 375,
+    y: 212,
+    w: 94,
+    h: 39,
+    icon: 'list',
     label: 'RIS / MWL',
     sublabel: 'UZL_RIS_MWL',
     kind: 'server',
@@ -154,8 +216,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_pacs: {
-    x: 356,
-    y: 250,
+    x: 375,
+    y: 258,
+    w: 94,
+    h: 39,
+    icon: 'database',
     label: 'PACS',
     sublabel: 'DIMSE/WADO',
     kind: 'server',
@@ -165,8 +230,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   uzl_fhir: {
-    x: 356,
-    y: 296,
+    x: 375,
+    y: 304,
+    w: 94,
+    h: 39,
+    icon: 'bridge',
     label: 'FHIR / Mirth',
     sublabel: 'Gateway',
     kind: 'server',
@@ -176,12 +244,15 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
 
-  // Zone 4: Belgian eHealth Cloud
+  // Zone 4: Belgian eHealth Cloud (x=10..430, y=348..444)
   ehealth_platform: {
     x: 118,
-    y: 392,
+    y: 404,
+    w: 192,
+    h: 52,
+    icon: 'shield',
     label: 'eHealth Platform',
-    sublabel: 'eID / IC / Vitalink',
+    sublabel: 'eID · IC · Vitalink',
     kind: 'external',
     roleDesc: {
       nl: 'Federaal eHealth-platform: verifieert eID, Therapeutische Relatie, IC en SumEHR.',
@@ -189,10 +260,13 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   ehealth_hub: {
-    x: 295,
-    y: 392,
+    x: 322,
+    y: 404,
+    w: 192,
+    h: 52,
+    icon: 'cloud',
     label: 'Vlaamse eHealth Hub',
-    sublabel: 'XDS.b / XDS-I.b / PIXm',
+    sublabel: 'XDS.b · XDS-I.b · PIXm',
     kind: 'external',
     roleDesc: {
       nl: 'Vlaams Ziekenhuisnetwerk Hub: indexeert verslagen & KOS-beeldmanifesten op INSZ.',
@@ -200,10 +274,13 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
 
-  // Zone 5: Hospital 2
+  // Zone 5: Hospital 2 (x=10..430, y=456..654, divider x=312)
   h2_spoed: {
-    x: 68,
-    y: 518,
+    x: 91,
+    y: 524,
+    w: 134,
+    h: 56,
+    icon: 'cross',
     label: 'Spoed (ED)',
     sublabel: 'Intake',
     kind: 'room',
@@ -213,9 +290,12 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   h2_diag: {
-    x: 170,
-    y: 518,
-    label: 'Lab/ECG/Echo',
+    x: 237,
+    y: 524,
+    w: 134,
+    h: 56,
+    icon: 'pulse',
+    label: 'Lab / ECG / Echo',
     sublabel: 'Spoed Bay',
     kind: 'room',
     roleDesc: {
@@ -223,20 +303,12 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
       en: 'ED diagnostics: Troponin-I, 12-lead ECG, and EchoPAC cardiac ultrasound.',
     },
   },
-  h2_or: {
-    x: 170,
-    y: 590,
-    label: 'Digital OR 4',
-    sublabel: 'AZM_OR04_HUB',
-    kind: 'room',
-    roleDesc: {
-      nl: 'Digitale Operatiezaal: endoscopische verwijdering splinter + H.264 video capture.',
-      en: 'Digital Operating Room: endoscopic splinter removal + H.264 video capture.',
-    },
-  },
   h2_ward: {
-    x: 68,
-    y: 590,
+    x: 91,
+    y: 598,
+    w: 134,
+    h: 56,
+    icon: 'bed',
     label: 'Cardio 412',
     sublabel: 'Verpleging',
     kind: 'room',
@@ -245,9 +317,26 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
       en: 'Cardiology Ward Room 412: post-op monitoring and discharge.',
     },
   },
+  h2_or: {
+    x: 237,
+    y: 598,
+    w: 134,
+    h: 56,
+    icon: 'video',
+    label: 'Digital OR 4',
+    sublabel: 'AZM_OR04_HUB',
+    kind: 'room',
+    roleDesc: {
+      nl: 'Digitale Operatiezaal: endoscopische verwijdering splinter + H.264 video capture.',
+      en: 'Digital Operating Room: endoscopic splinter removal + H.264 video capture.',
+    },
+  },
   h2_emr: {
-    x: 344,
-    y: 514,
+    x: 371,
+    y: 512,
+    w: 98,
+    h: 42,
+    icon: 'server',
     label: 'Hosp2 EMR',
     sublabel: 'XDS Consumer',
     kind: 'server',
@@ -257,8 +346,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   h2_lis: {
-    x: 344,
-    y: 560,
+    x: 371,
+    y: 564,
+    w: 98,
+    h: 42,
+    icon: 'flask',
     label: 'LIS (Labo)',
     sublabel: 'HL7 ORM/ORU',
     kind: 'server',
@@ -268,8 +360,11 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
     },
   },
   h2_pacs: {
-    x: 344,
-    y: 606,
+    x: 371,
+    y: 616,
+    w: 98,
+    h: 42,
+    icon: 'database',
     label: 'Hosp2 PACS',
     sublabel: 'AZM_PROD_PACS',
     kind: 'server',
@@ -311,6 +406,153 @@ function getCurveControl(from: NodeCoord, to: NodeCoord) {
     cx: mx - (dy / len) * offset,
     cy: my + (dx / len) * offset,
   };
+}
+
+function renderNodeIcon(kind: NodeIconKind, cx: number, cy: number, color: string) {
+  const common = {
+    stroke: color,
+    strokeWidth: 1.35,
+    fill: 'none',
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+
+  return (
+    <g transform={`translate(${cx}, ${cy})`} {...common}>
+      {kind === 'wrench' && (
+        <path d="M 4 -4 A 3.5 3.5 0 0 0 -1 -1 L -5 3 A 1.4 1.4 0 0 0 -3 5 L 1 1 A 3.5 3.5 0 0 0 4 -4 Z" />
+      )}
+      {kind === 'home' && (
+        <>
+          <path d="M -5.5 0 L 0 -5 L 5.5 0" />
+          <path d="M -4 -0.5 V 5 H 4 V -0.5" />
+        </>
+      )}
+      {kind === 'phone' && (
+        <>
+          <rect x="-3.5" y="-5.5" width="7" height="11" rx="1.3" />
+          <line x1="-1" y1="3.5" x2="1" y2="3.5" />
+        </>
+      )}
+      {kind === 'stethoscope' && (
+        <>
+          <path d="M -4 -5 V -1 A 3.5 3.5 0 0 0 3 -1 V -5" />
+          <path d="M -0.5 2.5 V 4.5 A 2 2 0 0 0 3.5 4.5 V 2" />
+          <circle cx="3.5" cy="1" r="1.2" />
+        </>
+      )}
+      {kind === 'idcard' && (
+        <>
+          <rect x="-6" y="-4" width="12" height="8" rx="1.2" />
+          <circle cx="-2.5" cy="-0.5" r="1.3" />
+          <line x1="1" y1="-1.5" x2="4" y2="-1.5" />
+          <line x1="1" y1="1.5" x2="4" y2="1.5" />
+        </>
+      )}
+      {kind === 'eye' && (
+        <>
+          <path d="M -6.5 0 Q 0 -5 6.5 0 Q 0 5 -6.5 0 Z" />
+          <circle cx="0" cy="0" r="1.8" />
+        </>
+      )}
+      {kind === 'desk' && (
+        <>
+          <circle cx="0" cy="-3.2" r="2" />
+          <path d="M -5.5 4.5 V 1.5 H 5.5 V 4.5" />
+          <line x1="-6.5" y1="1.5" x2="6.5" y2="1.5" />
+        </>
+      )}
+      {kind === 'xray' && (
+        <>
+          <rect x="-5" y="-5.5" width="10" height="11" rx="1" />
+          <line x1="0" y1="-3" x2="0" y2="3.5" />
+          <line x1="-2.5" y1="-1" x2="2.5" y2="-1" />
+          <line x1="-2.5" y1="1.5" x2="2.5" y2="1.5" />
+        </>
+      )}
+      {kind === 'magnet' && (
+        <>
+          <path d="M -4 -4.5 V 1 A 4 4 0 0 0 4 1 V -4.5" />
+          <line x1="-4" y1="-2" x2="-2" y2="-2" />
+          <line x1="2" y1="-2" x2="4" y2="-2" />
+        </>
+      )}
+      {kind === 'ct' && (
+        <>
+          <circle cx="0" cy="0" r="5" />
+          <circle cx="0" cy="0" r="2.2" />
+          <line x1="-6" y1="5" x2="6" y2="5" />
+        </>
+      )}
+      {kind === 'server' && (
+        <>
+          <rect x="-5.5" y="-5" width="11" height="4" rx="0.8" />
+          <rect x="-5.5" y="1" width="11" height="4" rx="0.8" />
+          <circle cx="-3" cy="-3" r="0.6" fill={color} />
+          <circle cx="-3" cy="3" r="0.6" fill={color} />
+        </>
+      )}
+      {kind === 'list' && (
+        <>
+          <line x1="-4.5" y1="-3" x2="5" y2="-3" />
+          <line x1="-4.5" y1="0" x2="5" y2="0" />
+          <line x1="-4.5" y1="3" x2="5" y2="3" />
+        </>
+      )}
+      {kind === 'database' && (
+        <>
+          <ellipse cx="0" cy="-3.5" rx="5" ry="1.8" />
+          <path d="M -5 -3.5 V 3.5 C -5 4.5 5 4.5 5 3.5 V -3.5" />
+          <path d="M -5 0 C -5 1 5 1 5 0" />
+        </>
+      )}
+      {kind === 'bridge' && (
+        <>
+          <circle cx="-4" cy="0" r="1.7" />
+          <circle cx="4" cy="0" r="1.7" />
+          <path d="M -2.2 0 H 2.2 M 0.8 -1.8 L 2.6 0 L 0.8 1.8" />
+        </>
+      )}
+      {kind === 'shield' && (
+        <>
+          <path d="M 0 -5.5 L 5 -3.5 V 0.5 C 5 3.2 2.6 5 0 6 C -2.6 5 -5 3.2 -5 0.5 V -3.5 Z" />
+          <path d="M -2 0.2 L -0.4 1.8 L 2.5 -1.4" />
+        </>
+      )}
+      {kind === 'cloud' && (
+        <path d="M -3.5 4 H 3.8 A 2.6 2.6 0 0 0 4.2 -1 A 3.6 3.6 0 0 0 -2.6 -2 A 2.8 2.8 0 0 0 -3.5 4 Z" />
+      )}
+      {kind === 'cross' && (
+        <>
+          <rect x="-5.5" y="-5.5" width="11" height="11" rx="2" />
+          <line x1="0" y1="-3" x2="0" y2="3" />
+          <line x1="-3" y1="0" x2="3" y2="0" />
+        </>
+      )}
+      {kind === 'pulse' && (
+        <path d="M -6.5 0 H -3.5 L -1.8 -4 L 0.6 4 L 2.5 -1.5 L 4 0 H 6.5" />
+      )}
+      {kind === 'bed' && (
+        <>
+          <path d="M -6 4 V -2 M -6 1 H 6 V 4" />
+          <rect x="-4.5" y="-2" width="3" height="2" rx="0.5" />
+          <path d="M -1 0.5 H 5.5" />
+        </>
+      )}
+      {kind === 'video' && (
+        <>
+          <rect x="-6" y="-3.5" width="8" height="7" rx="1.2" />
+          <polygon points="2.5,-1.8 6,-3.5 6,3.5 2.5,1.8" />
+        </>
+      )}
+      {kind === 'flask' && (
+        <>
+          <path d="M -1.8 -5 V -1.5 L -5 4 A 1 1 0 0 0 -4.2 5.2 H 4.2 A 1 1 0 0 0 5 4 L 1.8 -1.5 V -5" />
+          <line x1="-2.5" y1="-5" x2="2.5" y2="-5" />
+        </>
+      )}
+    </g>
+  );
 }
 
 export const NetworkMap: React.FC = () => {
@@ -405,13 +647,13 @@ export const NetworkMap: React.FC = () => {
       {/* SVG Map Canvas */}
       <div className="flex-1 min-h-0 p-2 flex flex-col justify-between overflow-y-auto">
         <svg
-          viewBox="0 0 420 650"
+          viewBox="0 0 440 666"
           className="w-full h-auto max-h-full select-none"
           aria-label="Belgian Healthcare Patient & Network Map"
         >
           <defs>
             <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -445,8 +687,8 @@ export const NetworkMap: React.FC = () => {
           <rect
             x="10"
             y="10"
-            width="284"
-            height="86"
+            width="298"
+            height="92"
             rx="10"
             fill="#0b1120"
             stroke={activeZone === 'home' ? '#475569' : '#1e293b'}
@@ -454,7 +696,7 @@ export const NetworkMap: React.FC = () => {
           />
           <text
             x="20"
-            y="25"
+            y="26"
             fill={activeZone === 'home' ? '#e2e8f0' : '#64748b'}
             fontSize="9.5"
             fontWeight="700"
@@ -464,18 +706,18 @@ export const NetworkMap: React.FC = () => {
 
           {/* Zone 2: GP Practice */}
           <rect
-            x="304"
+            x="316"
             y="10"
-            width="106"
-            height="86"
+            width="114"
+            height="92"
             rx="10"
             fill="#0b1120"
             stroke={activeZone === 'gp' ? '#475569' : '#1e293b'}
             strokeWidth={activeZone === 'gp' ? 1.5 : 1.1}
           />
           <text
-            x="313"
-            y="25"
+            x="325"
+            y="26"
             fill={activeZone === 'gp' ? '#e2e8f0' : '#64748b'}
             fontSize="9.5"
             fontWeight="700"
@@ -486,9 +728,9 @@ export const NetworkMap: React.FC = () => {
           {/* Zone 3: Hospital 1 - UZ Leuven */}
           <rect
             x="10"
-            y="108"
-            width="400"
-            height="218"
+            y="114"
+            width="420"
+            height="222"
             rx="12"
             fill="#0b1120"
             stroke={activeZone === 'uzl' ? '#475569' : '#1e293b'}
@@ -496,32 +738,31 @@ export const NetworkMap: React.FC = () => {
           />
           <text
             x="20"
-            y="125"
+            y="131"
             fill={activeZone === 'uzl' ? '#e2e8f0' : '#64748b'}
             fontSize="10"
             fontWeight="800"
           >
             {t(lang, 'zoneUzl').toUpperCase()}
           </text>
-          {/* Subtle divider between Clinical Rooms and IT Servers */}
           <line
-            x1="305"
-            y1="130"
-            x2="305"
-            y2="318"
+            x1="320"
+            y1="136"
+            x2="320"
+            y2="326"
             stroke="#1e293b"
             strokeDasharray="3 3"
             strokeWidth="1"
           />
-          <text x="314" y="133" fill="#475569" fontSize="8" fontWeight="700">
+          <text x="329" y="136" fill="#475569" fontSize="8" fontWeight="700">
             IT / PACS / RIS
           </text>
 
           {/* Zone 4: Belgian eHealth Cloud */}
           <rect
             x="10"
-            y="340"
-            width="400"
+            y="348"
+            width="420"
             height="96"
             rx="12"
             fill="#0b1120"
@@ -531,7 +772,7 @@ export const NetworkMap: React.FC = () => {
           />
           <text
             x="20"
-            y="357"
+            y="365"
             fill={activeZone === 'ehealth' ? '#e2e8f0' : '#64748b'}
             fontSize="10"
             fontWeight="800"
@@ -542,9 +783,9 @@ export const NetworkMap: React.FC = () => {
           {/* Zone 5: Hospital 2 */}
           <rect
             x="10"
-            y="450"
-            width="400"
-            height="190"
+            y="456"
+            width="420"
+            height="198"
             rx="12"
             fill="#0b1120"
             stroke={activeZone === 'h2' ? '#475569' : '#1e293b'}
@@ -552,7 +793,7 @@ export const NetworkMap: React.FC = () => {
           />
           <text
             x="20"
-            y="468"
+            y="474"
             fill={activeZone === 'h2' ? '#e2e8f0' : '#64748b'}
             fontSize="10"
             fontWeight="800"
@@ -560,34 +801,34 @@ export const NetworkMap: React.FC = () => {
             {`${t(lang, 'zoneH2')} ${state.clinical.hospital2Name}`.toUpperCase()}
           </text>
           <line
-            x1="286"
-            y1="472"
-            x2="286"
-            y2="630"
+            x1="312"
+            y1="478"
+            x2="312"
+            y2="642"
             stroke="#1e293b"
             strokeDasharray="3 3"
             strokeWidth="1"
           />
-          <text x="294" y="476" fill="#475569" fontSize="8" fontWeight="700">
+          <text x="322" y="479" fill="#475569" fontSize="8" fontWeight="700">
             IT / LIS / PACS
           </text>
 
           {/* Static Backbone Connections */}
-          <g stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.55">
-            <line x1="356" y1="296" x2="295" y2="392" />
-            <line x1="356" y1="158" x2="118" y2="392" />
-            <line x1="344" y1="514" x2="295" y2="392" />
-            <line x1="248" y1="58" x2="356" y2="296" />
-            <line x1="348" y1="58" x2="118" y2="392" />
+          <g stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.45">
+            <line x1="375" y1="304" x2="322" y2="378" />
+            <line x1="375" y1="166" x2="118" y2="378" />
+            <line x1="371" y1="512" x2="322" y2="430" />
+            <line x1="254" y1="92" x2="375" y2="284" />
+            <line x1="373" y1="92" x2="118" y2="378" />
           </g>
 
           {/* Step 12 Bypass Path (skipping Main Reception straight to Rad Desk) */}
           {currentStep === 12 && (
             <path
-              d="M 62 128 Q 160 112 254 148"
+              d="M 66 144 Q 166 122 266 144"
               fill="none"
               stroke="#10b981"
-              strokeWidth="2.4"
+              strokeWidth="2.2"
               strokeDasharray="5 4"
               className="dash-flow"
               markerEnd="url(#arrowBypass)"
@@ -597,10 +838,10 @@ export const NetworkMap: React.FC = () => {
           {/* Step 6 Ambulance Route */}
           {currentStep === 6 && (
             <path
-              d="M 158 76 Q 16 290 68 496"
+              d="M 158 92 Q 16 300 91 492"
               fill="none"
               stroke="#f43f5e"
-              strokeWidth="2.4"
+              strokeWidth="2.2"
               strokeDasharray="6 4"
               className="dash-flow"
               markerEnd="url(#arrowAmbulance)"
@@ -611,12 +852,9 @@ export const NetworkMap: React.FC = () => {
           {(Object.keys(NODE_COORDS) as MapNodeId[]).map((nodeId) => {
             const node = NODE_COORDS[nodeId];
             const isPatientHere = currentStepDef.patientNode === nodeId;
-            const isMriBlocked = nodeId === 'uzl_mri' && (state.clinical.metalAlertFlag || currentStep >= 13);
+            const isMriBlocked =
+              nodeId === 'uzl_mri' && (state.clinical.metalAlertFlag || currentStep >= 13);
             const isSelected = selectedNode === nodeId;
-
-            const boxW = node.kind === 'server' ? 88 : node.kind === 'external' ? 128 : 80;
-            const boxH = node.kind === 'server' ? 36 : 42;
-            const rectW = nodeId === 'gp_practice' ? 92 : nodeId === 'ehealth_platform' ? 156 : nodeId === 'ehealth_hub' ? 166 : boxW;
 
             const fill = isMriBlocked
               ? '#2a0f14'
@@ -632,6 +870,29 @@ export const NetworkMap: React.FC = () => {
               ? '#e2e8f0'
               : '#263245';
 
+            const iconColor = isMriBlocked
+              ? '#fca5a5'
+              : isPatientHere
+              ? '#ffffff'
+              : '#64748b';
+
+            const titleColor = isMriBlocked
+              ? '#fecaca'
+              : isPatientHere
+              ? '#ffffff'
+              : '#cbd5e1';
+
+            const subColor = isMriBlocked
+              ? '#fca5a5'
+              : isPatientHere
+              ? '#cbd5e1'
+              : '#64748b';
+
+            const displaySublabel =
+              nodeId === 'uzl_mri' && isMriBlocked ? 'GEBLOKKEERD' : node.sublabel;
+
+            const isServer = node.kind === 'server';
+
             return (
               <g
                 key={nodeId}
@@ -640,35 +901,67 @@ export const NetworkMap: React.FC = () => {
                 className="cursor-pointer"
               >
                 <rect
-                  x={-rectW / 2}
-                  y={-boxH / 2}
-                  width={rectW}
-                  height={boxH}
+                  x={-node.w / 2}
+                  y={-node.h / 2}
+                  width={node.w}
+                  height={node.h}
                   rx="7"
                   fill={fill}
                   fillOpacity="0.95"
                   stroke={stroke}
                   strokeWidth={isPatientHere || isSelected ? 1.8 : 1}
                 />
-                <text
-                  y={-3}
-                  textAnchor="middle"
-                  fill={isMriBlocked ? '#fecaca' : isPatientHere ? '#ffffff' : '#94a3b8'}
-                  fontSize="9.5"
-                  fontWeight={isPatientHere ? '700' : '600'}
-                >
-                  {node.label}
-                </text>
-                {node.sublabel && (
-                  <text
-                    y={10}
-                    textAnchor="middle"
-                    fill={isMriBlocked ? '#fca5a5' : isPatientHere ? '#cbd5e1' : '#64748b'}
-                    fontSize="7.8"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    {node.sublabel}
-                  </text>
+
+                {isServer ? (
+                  <>
+                    {renderNodeIcon(node.icon, -node.w / 2 + 13, 0, iconColor)}
+                    <text
+                      x={-node.w / 2 + 25}
+                      y={-3}
+                      textAnchor="start"
+                      fill={titleColor}
+                      fontSize="9"
+                      fontWeight={isPatientHere ? '700' : '600'}
+                    >
+                      {node.label}
+                    </text>
+                    {displaySublabel && (
+                      <text
+                        x={-node.w / 2 + 25}
+                        y={9}
+                        textAnchor="start"
+                        fill={subColor}
+                        fontSize="7.2"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {displaySublabel}
+                      </text>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {renderNodeIcon(node.icon, 0, -14, iconColor)}
+                    <text
+                      y={5}
+                      textAnchor="middle"
+                      fill={titleColor}
+                      fontSize="9.2"
+                      fontWeight={isPatientHere ? '700' : '600'}
+                    >
+                      {node.label}
+                    </text>
+                    {displaySublabel && (
+                      <text
+                        y={17}
+                        textAnchor="middle"
+                        fill={subColor}
+                        fontSize="7.4"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {displaySublabel}
+                      </text>
+                    )}
+                  </>
                 )}
               </g>
             );
@@ -725,29 +1018,31 @@ export const NetworkMap: React.FC = () => {
             </g>
           ))}
 
-          {/* Animated Patient Avatar */}
+          {/* Animated Patient Avatar (top-right corner badge so text/icons stay unobstructed) */}
           <g
             style={{
-              transform: `translate(${activePatientNode.x - 26}px, ${activePatientNode.y - 16}px)`,
+              transform: `translate(${activePatientNode.x + activePatientNode.w / 2 - 4}px, ${
+                activePatientNode.y - activePatientNode.h / 2 + 2
+              }px)`,
               transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <circle cx="0" cy="0" r="14" fill="#38bdf8" className="avatar-pulse" />
+            <circle cx="0" cy="0" r="12.5" fill="#38bdf8" className="avatar-pulse" />
             <circle
               cx="0"
               cy="0"
-              r="11"
+              r="9.5"
               fill="#38bdf8"
               stroke="#ffffff"
-              strokeWidth="2"
+              strokeWidth="1.8"
               filter="url(#glow)"
             />
             <text
               x="0"
-              y="3.5"
+              y="3.2"
               textAnchor="middle"
               fill="#082f49"
-              fontSize="9"
+              fontSize="8.2"
               fontWeight="800"
             >
               {initials}

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useJourney } from '../../context/JourneyContext';
+import { formatPatientFullName } from '../../data/defaults';
 import { ContinuityValue } from '../ContinuityValue';
 import { EchoPacVisual, LiveEcgVisual, OrbitXrayVisual } from '../visuals/MedicalVisuals';
 
@@ -26,7 +27,7 @@ export const Step6Hospital2Spoed: React.FC = () => {
               {state.clinical.hospital2Name} · SPOED (ED)
             </span>
             <h3 className="text-sm font-bold text-white mt-1">
-              {state.patient.firstName} {state.patient.lastName} — {state.staff.edPhysician}
+              {formatPatientFullName(state.patient)} — {state.staff.edPhysician}
             </h3>
           </div>
           <div className="flex items-center gap-2 font-mono text-[11px]">
