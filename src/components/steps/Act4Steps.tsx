@@ -17,7 +17,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
   const [codec, setCodec] = useState('1.2.840.10008.1.2.1'); // Fault #1: Uncompressed RGB
   const [destAe, setDestAe] = useState('AZM_TEST_PACS'); // Fault #2: Test AE instead of PROD
   const [errorMsg, setErrorMsg] = useState(
-    'PACS ARCHIVE FAILED — Transfer Syntax Not Supported / Storage Rejected'
+    'PACS ARCHIVE FAILED: Transfer Syntax Not Supported / Storage Rejected'
   );
 
   const done = isTriggered(8, 'or_cstore');
@@ -27,7 +27,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
     if (autoSolveSignal.stepId === 8 && autoSolveSignal.nonce > 0) {
       setCodec('1.2.840.10008.1.2.4.102');
       setDestAe('AZM_PROD_PACS');
-      setErrorMsg('C-STORE-RSP: 0x0000 Success — H.264 Surgical Video Archived');
+      setErrorMsg('C-STORE-RSP: 0x0000 Success (H.264 Surgical Video Archived)');
     }
   }, [autoSolveSignal]);
 
@@ -44,7 +44,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
       );
       return;
     }
-    setErrorMsg('C-STORE-RSP: 0x0000 Success — H.264 Surgical Video Archived');
+    setErrorMsg('C-STORE-RSP: 0x0000 Success (H.264 Surgical Video Archived)');
     triggerMessages(8, ['or_cstore']);
   };
 
@@ -55,7 +55,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
         <div className="flex items-center justify-between text-xs">
           <span className="font-bold text-slate-200 flex items-center gap-1.5">
             <Film className="w-4 h-4 text-slate-400" />
-            Digital OR 4 — {state.staff.cardiacSurgeon}
+            Digital OR 4 - {state.staff.cardiacSurgeon}
           </span>
           <ContinuityValue category="order" className="font-mono text-[10px]">
             {state.clinical.orStudyUid.slice(-12)}
@@ -102,7 +102,7 @@ export const Step8DigitalOrChallenge: React.FC = () => {
         <div className="space-y-3">
           <div className="flex items-center gap-1.5 font-bold text-slate-200">
             <Wrench className="w-4 h-4 text-slate-400" />
-            <span>OR Video Router — Capture Box Config</span>
+            <span>OR Video Router: Capture Box Config</span>
           </div>
 
           <div className="rounded-lg bg-slate-900 border border-slate-800 p-2 text-[11px] text-slate-300">
@@ -171,7 +171,7 @@ export const Step9WardAndDischarge: React.FC = () => {
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-200 flex items-center gap-1.5">
                 <BedDouble className="w-4 h-4 text-slate-400" />
-                {state.clinical.hospital2Name} — Bed Management
+                {state.clinical.hospital2Name} - Bed Management
               </span>
               {transferDone && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
             </div>
@@ -211,7 +211,7 @@ export const Step9WardAndDischarge: React.FC = () => {
             <p className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 text-[11px] text-slate-200 leading-relaxed">
               &ldquo;
               <ContinuityValue category="alert">Metaalsplinter verwijderd uit hart</ContinuityValue>.
-              Patiënt klaagt nog over pijnlijke rechterknie na val bij syncope — verdere opvolging
+              Patiënt klaagt nog over pijnlijke rechterknie na val bij syncope; verdere opvolging
               knie aangewezen.&rdquo;
             </p>
           </div>

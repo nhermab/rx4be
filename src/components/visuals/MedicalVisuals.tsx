@@ -20,7 +20,7 @@ const GrainFilter: React.FC<{ id: string; freq?: number; seed?: number }> = ({ i
 );
 
 /* ------------------------------------------------------------------------ */
-/* Step 2 — Doctor's phone: lock screen (with a very expensive car)          */
+/* Step 2 - Doctor's phone: lock screen (with a very expensive car)          */
 /* ------------------------------------------------------------------------ */
 
 export const DoctorLockScreen: React.FC<{ onUnlock: () => void; doctor: string }> = ({ onUnlock, doctor }) => {
@@ -30,7 +30,7 @@ export const DoctorLockScreen: React.FC<{ onUnlock: () => void; doctor: string }
     <button
       type="button"
       onClick={onUnlock}
-      className="relative block w-full h-36 rounded-lg overflow-hidden border border-slate-700 cursor-pointer group text-left"
+      className="keep-dark relative block w-full h-36 rounded-lg overflow-hidden border border-slate-700 cursor-pointer group text-left"
       aria-label="Unlock phone"
     >
       {wallpaper ? (
@@ -138,7 +138,7 @@ export const DoctorLockScreen: React.FC<{ onUnlock: () => void; doctor: string }
 };
 
 /* ------------------------------------------------------------------------ */
-/* Step 2 — Patient eye photo: a man in absolute agony                       */
+/* Step 2 - Patient eye photo: a man in absolute agony                       */
 /* ------------------------------------------------------------------------ */
 
 const SCLERA_VEINS = [
@@ -425,7 +425,7 @@ export const OrbitXrayVisual: React.FC<{
       })}
       {/* Dental filling (also radio-opaque, also funny) */}
       <rect x="120.6" y="145.5" width="3.6" height="3" fill="#ffffff" />
-      {/* Hyperdense metallic splinter — anatomical right orbit (viewer left) */}
+      {/* Hyperdense metallic splinter - anatomical right orbit (viewer left) */}
       <circle cx="116" cy="83" r="6" fill="url(#xrGlow)" />
       <polygon points="113,84 117,79.5 120,80.5 116,86" fill="#ffffff" />
       {/* Quantum mottle */}
@@ -459,7 +459,7 @@ export const OrbitXrayVisual: React.FC<{
 /* ------------------------------------------------------------------------ */
 
 export const LiveEcgVisual: React.FC = () => (
-  <div className="rounded-lg bg-slate-950 border border-emerald-500/40 p-2.5">
+  <div className="keep-dark rounded-lg bg-slate-950 border border-emerald-500/40 p-2.5">
     <div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
       <span className="text-emerald-400 font-bold">LEAD II · 25 mm/s · 10 mm/mV</span>
       <span className="text-rose-400 font-bold animate-pulse">HR 112 bpm · FREQUENT PVCs</span>
@@ -589,7 +589,7 @@ export const EchoPacVisual: React.FC = () => (
 );
 
 /* ------------------------------------------------------------------------ */
-/* Digital OR endoscopic feed — nightmare fuel edition                      */
+/* Digital OR endoscopic feed - nightmare fuel edition                      */
 /* ------------------------------------------------------------------------ */
 
 export const EndoscopicSurgeryVisual: React.FC<{

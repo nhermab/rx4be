@@ -27,7 +27,7 @@ export const Step6Hospital2Spoed: React.FC = () => {
               {state.clinical.hospital2Name} · SPOED (ED)
             </span>
             <h3 className="text-sm font-bold text-white mt-1">
-              {formatPatientFullName(state.patient)} — {state.staff.edPhysician}
+              {formatPatientFullName(state.patient)} ({state.staff.edPhysician})
             </h3>
           </div>
           <div className="flex items-center gap-2 font-mono text-[11px]">
@@ -47,8 +47,8 @@ export const Step6Hospital2Spoed: React.FC = () => {
             <div>
               <div className="font-bold text-white">
                 {lang === 'nl'
-                  ? 'eHealth Informed Consent Actief — Vlaamse eHealth Hub bevragen?'
-                  : 'eHealth Informed Consent Active — Query Vlaamse eHealth Hub?'}
+                  ? 'eHealth Informed Consent Actief: Vlaamse eHealth Hub bevragen?'
+                  : 'eHealth Informed Consent Active: Query Vlaamse eHealth Hub?'}
               </div>
               <div className="text-[11px] text-slate-400">
                 {lang === 'nl'
@@ -175,7 +175,7 @@ export const Step7EdDiagnostics: React.FC = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-200">
-                {state.clinical.hospital2Name} LIS — Spoed Bloedonderzoek
+                {state.clinical.hospital2Name} LIS: Spoed Bloedonderzoek
               </span>
               <ContinuityValue category="identity" className="font-mono text-[11px]">
                 {state.patient.hosp2Pid}

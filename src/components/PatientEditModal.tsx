@@ -236,7 +236,7 @@ export const PatientEditModal: React.FC = () => {
           <button
             type="button"
             onClick={() => setEditModalOpen(false)}
-            className="px-4 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-semibold text-xs cursor-pointer"
+            className="btn-primary-contrast px-4 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-semibold text-xs cursor-pointer"
           >
             {lang === 'nl' ? 'Opslaan & Sluiten' : 'Save & Close'}
           </button>

@@ -47,6 +47,8 @@ interface JourneyContextValue {
 
   lang: Language;
   setLang: (lang: Language) => void;
+  theme: 'projector' | 'dark';
+  toggleTheme: () => void;
   presenterMode: boolean;
   togglePresenterMode: () => void;
   editModalOpen: boolean;
@@ -84,6 +86,7 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
   });
   const [hoveredContinuity, setHoveredContinuity] = useState<ContinuityCategory | null>(null);
   const [lang, setLang] = useState<Language>('nl');
+  const [theme, setTheme] = useState<'projector' | 'dark'>('projector');
   const [presenterMode, setPresenterMode] = useState<boolean>(false);
   const [editModalOpen, setEditModalOpen] = useState<boolean>(false);
   const [autoSolveSignal, setAutoSolveSignal] = useState<{ stepId: number; nonce: number }>({
@@ -251,6 +254,14 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [continuityFilters, hoveredContinuity]
   );
 
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'projector' ? 'dark' : 'projector'));
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-projector', theme === 'projector');
+  }, [theme]);
+
   const togglePresenterMode = useCallback(() => {
     setPresenterMode((prev) => !prev);
   }, []);
@@ -310,6 +321,8 @@ export const JourneyProvider: React.FC<{ children: React.ReactNode }> = ({ child
     isContinuityActive,
     lang,
     setLang,
+    theme,
+    toggleTheme,
     presenterMode,
     togglePresenterMode,
     editModalOpen,

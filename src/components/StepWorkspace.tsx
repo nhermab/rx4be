@@ -183,7 +183,7 @@ export const StepWorkspace: React.FC = () => {
               disabled={!unlocked}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 unlocked
-                  ? 'bg-white hover:bg-slate-200 text-slate-950 shadow-sm'
+                  ? 'btn-primary-contrast bg-white hover:bg-slate-200 text-slate-950 shadow-sm'
                   : 'bg-slate-900 text-slate-500 border border-slate-800'
               }`}
             >

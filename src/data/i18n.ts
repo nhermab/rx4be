@@ -2,8 +2,8 @@ import { Language } from '../types/journey';
 
 const DICTIONARY = {
   appSubtitle: {
-    nl: 'Belgisch eHealth & Medische Beeldvorming Landschap — Thomas More Medische Instrumentatie',
-    en: 'Belgian eHealth & Medical Imaging Landscape — Thomas More Medical Instrumentation',
+    nl: 'Belgisch eHealth & Medische Beeldvorming Landschap - Thomas More Medische Instrumentatie',
+    en: 'Belgian eHealth & Medical Imaging Landscape - Thomas More Medical Instrumentation',
   },
   presenterMode: { nl: 'Presentator', en: 'Presenter' },
   autoSolve: { nl: 'Auto-Invullen', en: 'Auto-Solve' },

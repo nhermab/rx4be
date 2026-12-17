@@ -32,7 +32,7 @@ export const Step12MobileCheckIn: React.FC = () => {
 
       <div className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-1.5">
         <div className="text-[11px] text-slate-400">Vandaag · 10:30</div>
-        <div className="text-sm font-bold text-white">MRI Knie Rechts — Radiologie</div>
+        <div className="text-sm font-bold text-white">MRI Knie Rechts - Radiologie</div>
         <div className="font-mono text-[11px] text-slate-300">
           Patiënt:{' '}
           <ContinuityValue category="identity">
@@ -109,7 +109,7 @@ export const Step13SafetyCatch: React.FC = () => {
               <>
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 <span className="text-emerald-200">
-                  Veiligheidsinterventie Geslaagd — MRI Geannuleerd → CT Knie Actief
+                  Veiligheidsinterventie Geslaagd: MRI Geannuleerd → CT Knie Actief
                 </span>
               </>
             ) : (
@@ -473,7 +473,7 @@ export const Step15JourneyRecap: React.FC = () => {
             mynexuzhealth Push Notificatie ({formatPatientFullName(state.patient)})
           </div>
           <p className="text-slate-300">
-            &ldquo;Nieuw verslag beschikbaar: CT Knie Rechts ({state.staff.radiologist}) — Lichte
+            &ldquo;Nieuw verslag beschikbaar: CT Knie Rechts ({state.staff.radiologist}): Lichte
             botkneuzing, geen fractuur.&rdquo;
           </p>
         </div>
@@ -482,12 +482,12 @@ export const Step15JourneyRecap: React.FC = () => {
       {viewTab === 'gp' && (
         <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5">
           <div className="font-bold text-white">
-            Huisarts Dossier — {state.patient.gpName}
+            Huisarts Dossier - {state.patient.gpName}
           </div>
           <ul className="list-disc pl-4 text-slate-300 space-y-1">
-            <li>UZ Leuven RX Orbita ({state.clinical.rxAccession}) — Metaalsplinter</li>
-            <li>{state.clinical.hospital2Name} Cardiochirurgie — Splinter verwijderd</li>
-            <li>UZ Leuven CT Knie ({state.clinical.ctAccession}) — Botkneuzing</li>
+            <li>UZ Leuven RX Orbita ({state.clinical.rxAccession}): Metaalsplinter</li>
+            <li>{state.clinical.hospital2Name} Cardiochirurgie: Splinter verwijderd</li>
+            <li>UZ Leuven CT Knie ({state.clinical.ctAccession}): Botkneuzing</li>
           </ul>
         </div>
       )}
@@ -496,7 +496,7 @@ export const Step15JourneyRecap: React.FC = () => {
         <button
           type="button"
           onClick={() => resetAll(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-bold cursor-pointer"
+          className="btn-primary-contrast inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-bold cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>

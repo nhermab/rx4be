@@ -33,7 +33,7 @@ export const GagPopup: React.FC<{
       aria-label={title}
     >
       <figure
-        className="relative w-full max-w-3xl rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl pop-in cursor-default"
+        className="keep-dark relative w-full max-w-3xl rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl pop-in cursor-default"
         onClick={(e) => e.stopPropagation()}
       >
         <button

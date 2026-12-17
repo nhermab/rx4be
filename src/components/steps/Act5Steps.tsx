@@ -147,7 +147,7 @@ export const Step11BookKneeMri: React.FC = () => {
             </div>
             <div className="rounded-lg bg-slate-900 border border-slate-800 p-2">
               <div className="text-[10px] text-slate-400">Voorschrift Huisarts</div>
-              <div className="font-mono font-bold text-slate-100">MRI_KNEE_R — MRI Knie Rechts</div>
+              <div className="font-mono font-bold text-slate-100">MRI_KNEE_R: MRI Knie Rechts</div>
             </div>
             <label className="block space-y-1">
               <span className="text-[10px] text-slate-400">Kies tijdslot</span>

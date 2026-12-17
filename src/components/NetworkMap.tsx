@@ -375,11 +375,18 @@ const NODE_COORDS: Record<MapNodeId, NodeCoord> = {
   },
 };
 
-const PROTOCOL_COLOR: Record<ProtocolType, string> = {
+const PROTOCOL_COLOR_DARK: Record<ProtocolType, string> = {
   hl7v2: '#10b981', // Green
   dicom: '#38bdf8', // Blue
   fhir: '#a855f7', // Purple
   xds: '#f97316', // Orange
+};
+
+const PROTOCOL_COLOR_PROJECTOR: Record<ProtocolType, string> = {
+  hl7v2: '#059669',
+  dicom: '#0284c7',
+  fhir: '#7c3aed',
+  xds: '#ea580c',
 };
 
 function quadPoint(
@@ -556,7 +563,9 @@ function renderNodeIcon(kind: NodeIconKind, cx: number, cy: number, color: strin
 }
 
 export const NetworkMap: React.FC = () => {
-  const { state, currentStep, currentStepDef, packetAnimations, lang } = useJourney();
+  const { state, currentStep, currentStepDef, packetAnimations, lang, theme } = useJourney();
+  const isProjector = theme === 'projector';
+  const packetPalette = isProjector ? PROTOCOL_COLOR_PROJECTOR : PROTOCOL_COLOR_DARK;
   const [selectedNode, setSelectedNode] = useState<MapNodeId | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
@@ -606,12 +615,12 @@ export const NetworkMap: React.FC = () => {
           to,
           ctrl,
           pos,
-          color: PROTOCOL_COLOR[pkt.protocol],
+          color: packetPalette[pkt.protocol],
           opacity: elapsed > duration ? Math.max(0, 1 - (elapsed - duration) / 450) : 1,
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
-  }, [packetAnimations, nowMs]);
+  }, [packetAnimations, nowMs, packetPalette]);
 
   const selectedNodeInfo = selectedNode ? NODE_COORDS[selectedNode] : null;
 
@@ -690,14 +699,30 @@ export const NetworkMap: React.FC = () => {
             width="298"
             height="92"
             rx="10"
-            fill="#0b1120"
-            stroke={activeZone === 'home' ? '#475569' : '#1e293b'}
-            strokeWidth={activeZone === 'home' ? 1.5 : 1.1}
+            fill={isProjector ? (activeZone === 'home' ? '#ffffff' : '#f1f5f9') : '#0b1120'}
+            stroke={
+              isProjector
+                ? activeZone === 'home'
+                  ? '#0f172a'
+                  : '#94a3b8'
+                : activeZone === 'home'
+                ? '#475569'
+                : '#1e293b'
+            }
+            strokeWidth={activeZone === 'home' ? (isProjector ? 2 : 1.5) : 1.1}
           />
           <text
             x="20"
             y="26"
-            fill={activeZone === 'home' ? '#e2e8f0' : '#64748b'}
+            fill={
+              isProjector
+                ? activeZone === 'home'
+                  ? '#020617'
+                  : '#475569'
+                : activeZone === 'home'
+                ? '#e2e8f0'
+                : '#64748b'
+            }
             fontSize="9.5"
             fontWeight="700"
           >
@@ -711,14 +736,30 @@ export const NetworkMap: React.FC = () => {
             width="114"
             height="92"
             rx="10"
-            fill="#0b1120"
-            stroke={activeZone === 'gp' ? '#475569' : '#1e293b'}
-            strokeWidth={activeZone === 'gp' ? 1.5 : 1.1}
+            fill={isProjector ? (activeZone === 'gp' ? '#ffffff' : '#f1f5f9') : '#0b1120'}
+            stroke={
+              isProjector
+                ? activeZone === 'gp'
+                  ? '#0f172a'
+                  : '#94a3b8'
+                : activeZone === 'gp'
+                ? '#475569'
+                : '#1e293b'
+            }
+            strokeWidth={activeZone === 'gp' ? (isProjector ? 2 : 1.5) : 1.1}
           />
           <text
             x="325"
             y="26"
-            fill={activeZone === 'gp' ? '#e2e8f0' : '#64748b'}
+            fill={
+              isProjector
+                ? activeZone === 'gp'
+                  ? '#020617'
+                  : '#475569'
+                : activeZone === 'gp'
+                ? '#e2e8f0'
+                : '#64748b'
+            }
             fontSize="9.5"
             fontWeight="700"
           >
@@ -732,14 +773,30 @@ export const NetworkMap: React.FC = () => {
             width="420"
             height="222"
             rx="12"
-            fill="#0b1120"
-            stroke={activeZone === 'uzl' ? '#475569' : '#1e293b'}
-            strokeWidth={activeZone === 'uzl' ? 1.5 : 1.1}
+            fill={isProjector ? (activeZone === 'uzl' ? '#ffffff' : '#f1f5f9') : '#0b1120'}
+            stroke={
+              isProjector
+                ? activeZone === 'uzl'
+                  ? '#0f172a'
+                  : '#94a3b8'
+                : activeZone === 'uzl'
+                ? '#475569'
+                : '#1e293b'
+            }
+            strokeWidth={activeZone === 'uzl' ? (isProjector ? 2 : 1.5) : 1.1}
           />
           <text
             x="20"
             y="131"
-            fill={activeZone === 'uzl' ? '#e2e8f0' : '#64748b'}
+            fill={
+              isProjector
+                ? activeZone === 'uzl'
+                  ? '#020617'
+                  : '#475569'
+                : activeZone === 'uzl'
+                ? '#e2e8f0'
+                : '#64748b'
+            }
             fontSize="10"
             fontWeight="800"
           >
@@ -750,11 +807,11 @@ export const NetworkMap: React.FC = () => {
             y1="136"
             x2="320"
             y2="326"
-            stroke="#1e293b"
+            stroke={isProjector ? '#cbd5e1' : '#1e293b'}
             strokeDasharray="3 3"
             strokeWidth="1"
           />
-          <text x="329" y="136" fill="#475569" fontSize="8" fontWeight="700">
+          <text x="329" y="136" fill={isProjector ? '#475569' : '#475569'} fontSize="8" fontWeight="700">
             IT / PACS / RIS
           </text>
 
@@ -765,15 +822,31 @@ export const NetworkMap: React.FC = () => {
             width="420"
             height="96"
             rx="12"
-            fill="#0b1120"
-            stroke={activeZone === 'ehealth' ? '#475569' : '#1e293b'}
-            strokeWidth={activeZone === 'ehealth' ? 1.5 : 1.1}
+            fill={isProjector ? (activeZone === 'ehealth' ? '#ffffff' : '#f1f5f9') : '#0b1120'}
+            stroke={
+              isProjector
+                ? activeZone === 'ehealth'
+                  ? '#0f172a'
+                  : '#94a3b8'
+                : activeZone === 'ehealth'
+                ? '#475569'
+                : '#1e293b'
+            }
+            strokeWidth={activeZone === 'ehealth' ? (isProjector ? 2 : 1.5) : 1.1}
             strokeDasharray="5 3"
           />
           <text
             x="20"
             y="365"
-            fill={activeZone === 'ehealth' ? '#e2e8f0' : '#64748b'}
+            fill={
+              isProjector
+                ? activeZone === 'ehealth'
+                  ? '#020617'
+                  : '#475569'
+                : activeZone === 'ehealth'
+                ? '#e2e8f0'
+                : '#64748b'
+            }
             fontSize="10"
             fontWeight="800"
           >
@@ -787,14 +860,30 @@ export const NetworkMap: React.FC = () => {
             width="420"
             height="198"
             rx="12"
-            fill="#0b1120"
-            stroke={activeZone === 'h2' ? '#475569' : '#1e293b'}
-            strokeWidth={activeZone === 'h2' ? 1.5 : 1.1}
+            fill={isProjector ? (activeZone === 'h2' ? '#ffffff' : '#f1f5f9') : '#0b1120'}
+            stroke={
+              isProjector
+                ? activeZone === 'h2'
+                  ? '#0f172a'
+                  : '#94a3b8'
+                : activeZone === 'h2'
+                ? '#475569'
+                : '#1e293b'
+            }
+            strokeWidth={activeZone === 'h2' ? (isProjector ? 2 : 1.5) : 1.1}
           />
           <text
             x="20"
             y="474"
-            fill={activeZone === 'h2' ? '#e2e8f0' : '#64748b'}
+            fill={
+              isProjector
+                ? activeZone === 'h2'
+                  ? '#020617'
+                  : '#475569'
+                : activeZone === 'h2'
+                ? '#e2e8f0'
+                : '#64748b'
+            }
             fontSize="10"
             fontWeight="800"
           >
@@ -805,7 +894,7 @@ export const NetworkMap: React.FC = () => {
             y1="478"
             x2="312"
             y2="642"
-            stroke="#1e293b"
+            stroke={isProjector ? '#cbd5e1' : '#1e293b'}
             strokeDasharray="3 3"
             strokeWidth="1"
           />
@@ -814,7 +903,12 @@ export const NetworkMap: React.FC = () => {
           </text>
 
           {/* Static Backbone Connections */}
-          <g stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.45">
+          <g
+            stroke={isProjector ? '#cbd5e1' : '#334155'}
+            strokeWidth="1"
+            strokeDasharray="3 3"
+            opacity={isProjector ? 0.9 : 0.45}
+          >
             <line x1="375" y1="304" x2="322" y2="378" />
             <line x1="375" y1="166" x2="118" y2="378" />
             <line x1="371" y1="512" x2="322" y2="430" />
@@ -857,35 +951,59 @@ export const NetworkMap: React.FC = () => {
             const isSelected = selectedNode === nodeId;
 
             const fill = isMriBlocked
-              ? '#2a0f14'
+              ? isProjector
+                ? '#fee2e2'
+                : '#2a0f14'
               : isPatientHere
-              ? '#172033'
+              ? isProjector
+                ? '#0f172a'
+                : '#172033'
+              : isProjector
+              ? '#ffffff'
               : '#0f172a';
 
             const stroke = isSelected
-              ? '#cbd5e1'
+              ? isProjector
+                ? '#0284c7'
+                : '#cbd5e1'
               : isMriBlocked
               ? '#dc2626'
               : isPatientHere
-              ? '#e2e8f0'
+              ? isProjector
+                ? '#0284c7'
+                : '#e2e8f0'
+              : isProjector
+              ? '#64748b'
               : '#263245';
 
             const iconColor = isMriBlocked
-              ? '#fca5a5'
+              ? isProjector
+                ? '#991b1b'
+                : '#fca5a5'
               : isPatientHere
               ? '#ffffff'
+              : isProjector
+              ? '#334155'
               : '#64748b';
 
             const titleColor = isMriBlocked
-              ? '#fecaca'
+              ? isProjector
+                ? '#7f1d1d'
+                : '#fecaca'
               : isPatientHere
               ? '#ffffff'
+              : isProjector
+              ? '#0f172a'
               : '#cbd5e1';
 
             const subColor = isMriBlocked
-              ? '#fca5a5'
+              ? isProjector
+                ? '#991b1b'
+                : '#fca5a5'
               : isPatientHere
-              ? '#cbd5e1'
+              ? '#e2e8f0'
+              : isProjector
+              ? '#475569'
               : '#64748b';
 
             const displaySublabel =
@@ -907,9 +1025,9 @@ export const NetworkMap: React.FC = () => {
                   height={node.h}
                   rx="7"
                   fill={fill}
-                  fillOpacity="0.95"
+                  fillOpacity="0.98"
                   stroke={stroke}
-                  strokeWidth={isPatientHere || isSelected ? 1.8 : 1}
+                  strokeWidth={isPatientHere || isSelected || isMriBlocked ? (isProjector ? 2.2 : 1.8) : 1.15}
                 />
 
                 {isServer ? (
@@ -1000,15 +1118,15 @@ export const NetworkMap: React.FC = () => {
                 width="48"
                 height="13"
                 rx="4"
-                fill="#020617"
+                fill={isProjector ? '#ffffff' : '#020617'}
                 stroke={pkt.color}
-                strokeWidth="0.9"
+                strokeWidth={isProjector ? '1.2' : '0.9'}
               />
               <text
                 x={pkt.pos.x}
                 y={pkt.pos.y - 11}
                 textAnchor="middle"
-                fill="#f8fafc"
+                fill={isProjector ? '#0f172a' : '#f8fafc'}
                 fontSize="7"
                 fontWeight="700"
                 fontFamily="JetBrains Mono, monospace"
@@ -1027,21 +1145,27 @@ export const NetworkMap: React.FC = () => {
               transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <circle cx="0" cy="0" r="12.5" fill="#38bdf8" className="avatar-pulse" />
+            <circle
+              cx="0"
+              cy="0"
+              r="12.5"
+              fill={isProjector ? '#0284c7' : '#38bdf8'}
+              className="avatar-pulse"
+            />
             <circle
               cx="0"
               cy="0"
               r="9.5"
-              fill="#38bdf8"
+              fill={isProjector ? '#0284c7' : '#38bdf8'}
               stroke="#ffffff"
-              strokeWidth="1.8"
+              strokeWidth="2"
               filter="url(#glow)"
             />
             <text
               x="0"
               y="3.2"
               textAnchor="middle"
-              fill="#082f49"
+              fill={isProjector ? '#ffffff' : '#082f49'}
               fontSize="8.2"
               fontWeight="800"
             >

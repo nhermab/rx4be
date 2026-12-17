@@ -6,7 +6,9 @@ import {
   Edit3,
   Eye,
   Languages,
+  Moon,
   Sparkles,
+  Sun,
   Wrench,
   Check,
 } from 'lucide-react';
@@ -29,6 +31,8 @@ export const TopBar: React.FC = () => {
     setHoveredContinuity,
     lang,
     setLang,
+    theme,
+    toggleTheme,
     presenterMode,
     togglePresenterMode,
     setEditModalOpen,
@@ -115,7 +119,7 @@ export const TopBar: React.FC = () => {
                       title={`${stepNum}. ${def?.title[lang] ?? ''}`}
                       className={`relative w-6 h-6 rounded-md text-[11px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
                         isCurrent
-                          ? 'bg-white text-slate-950 font-bold shadow-sm'
+                          ? 'btn-primary-contrast bg-white text-slate-950 font-bold shadow-sm'
                           : done
                           ? 'bg-slate-800/80 text-slate-300 border border-slate-700 hover:bg-slate-700'
                           : 'bg-slate-900 text-slate-500 border border-slate-800 hover:text-slate-200 hover:border-slate-700'
@@ -234,10 +238,30 @@ export const TopBar: React.FC = () => {
 
           <button
             type="button"
+            onClick={toggleTheme}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer"
+            title={
+              theme === 'projector'
+                ? 'Bright-room Daylight Projector mode active (click for Dark mode)'
+                : 'Dark mode active (click for Daylight Projector mode)'
+            }
+          >
+            {theme === 'projector' ? (
+              <Sun className="w-3 h-3" />
+            ) : (
+              <Moon className="w-3 h-3" />
+            )}
+            <span className="hidden sm:inline">
+              {theme === 'projector' ? 'Projector' : 'Dark'}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={togglePresenterMode}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
               presenterMode
-                ? 'bg-slate-100 border-white text-slate-950'
+                ? 'btn-primary-contrast bg-slate-100 border-white text-slate-950'
                 : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
             title="Increase fonts & contrast for lecture hall projector"

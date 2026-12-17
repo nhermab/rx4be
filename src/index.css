@@ -33,16 +33,16 @@
 
 /* Presenter Mode scaling for lecture hall projectors */
 .presenter-mode {
-  font-size: 16.5px;
+  font-size: 17px;
 }
 
 .presenter-mode .presenter-text-lg {
-  font-size: 1.15rem;
+  font-size: 1.22rem;
   line-height: 1.65;
 }
 
 .presenter-mode .presenter-mono {
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   line-height: 1.6;
 }
 
@@ -332,4 +332,233 @@
   .agony-shake, .tear-drip, .scream-pop, .tissue-throb, .smoke-rise, .mri-head-shake, .mri-screen-shake {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Bright Classroom Daylight Projector Theme (html.theme-projector)    */
+/* High-contrast light surfaces + deep ink text for sunlit rooms.      */
+/* ------------------------------------------------------------------ */
+
+html.theme-projector {
+  font-size: 14.5px;
+  color-scheme: light;
+}
+
+html.theme-projector body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.theme-projector ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html.theme-projector ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
+
+html.theme-projector ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Surfaces: pure white cards on soft light slate workspace */
+html.theme-projector [class*="bg-slate-950"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff;
+}
+
+html.theme-projector [class*="bg-slate-900"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #f8fafc;
+}
+
+html.theme-projector [class*="bg-slate-800"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #e2e8f0;
+}
+
+html.theme-projector [class*="bg-slate-700"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #cbd5e1;
+}
+
+html.theme-projector [class*="hover:bg-slate-800"]:not(.keep-dark):not(.keep-dark *):hover,
+html.theme-projector [class*="hover:bg-slate-700"]:not(.keep-dark):not(.keep-dark *):hover {
+  background-color: #e2e8f0;
+}
+
+/* Crisp Borders for bright room projector visibility */
+html.theme-projector [class*="border-slate-800"]:not(.keep-dark):not(.keep-dark *) {
+  border-color: #cbd5e1;
+}
+
+html.theme-projector [class*="border-slate-700"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="border-slate-600"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="border-slate-500"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="border-slate-400"]:not(.keep-dark):not(.keep-dark *) {
+  border-color: #64748b;
+}
+
+/* Text: deep ink on light surfaces */
+html.theme-projector [class*="text-white"]:not(.keep-dark):not(.keep-dark *) {
+  color: #020617;
+}
+
+html.theme-projector [class*="text-slate-100"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-slate-200"]:not(.keep-dark):not(.keep-dark *) {
+  color: #0f172a;
+}
+
+html.theme-projector [class*="text-slate-300"]:not(.keep-dark):not(.keep-dark *) {
+  color: #1e293b;
+}
+
+html.theme-projector [class*="text-slate-400"]:not(.keep-dark):not(.keep-dark *) {
+  color: #334155;
+}
+
+html.theme-projector [class*="text-slate-500"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-slate-600"]:not(.keep-dark):not(.keep-dark *) {
+  color: #475569;
+}
+
+html.theme-projector [class*="hover:text-white"]:not(.keep-dark):not(.keep-dark *):hover,
+html.theme-projector [class*="hover:text-slate-200"]:not(.keep-dark):not(.keep-dark *):hover {
+  color: #020617;
+}
+
+/* Inputs & Selects */
+html.theme-projector input:not(.keep-dark *),
+html.theme-projector select:not(.keep-dark *),
+html.theme-projector textarea:not(.keep-dark *) {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #64748b;
+}
+
+html.theme-projector input::placeholder,
+html.theme-projector textarea::placeholder {
+  color: #64748b;
+}
+
+/* Primary Action CTA (sky-500 -> deep accessible sky-700 with crisp white text) */
+html.theme-projector [class*="bg-sky-500"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #0369a1;
+  border-color: #075985;
+  color: #ffffff;
+}
+
+html.theme-projector [class*="bg-sky-500"]:not(.keep-dark):not(.keep-dark *):hover {
+  background-color: #075985;
+  color: #ffffff;
+}
+
+html.theme-projector [class*="bg-sky-500"] *,
+html.theme-projector .btn-primary-contrast *,
+html.theme-projector [class*="bg-rose-600"] * {
+  color: inherit;
+}
+
+/* Primary High-Contrast Buttons (Active Step, Continue, Save, Reset, Presenter Active) */
+html.theme-projector .btn-primary-contrast {
+  background-color: #0f172a;
+  border-color: #020617;
+  color: #ffffff;
+}
+
+html.theme-projector .btn-primary-contrast:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+/* Raw Wire Payload Block */
+html.theme-projector pre.presenter-mono {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+/* Data Continuity Highlights on Light Surfaces */
+html.theme-projector .continuity-identity {
+  background-color: #dbeafe;
+  border-color: #1d4ed8;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+html.theme-projector .continuity-order {
+  background-color: #fef3c7;
+  border-color: #b45309;
+  color: #78350f;
+  font-weight: 600;
+}
+
+html.theme-projector .continuity-alert {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+/* Continuity Filter Badges in TopBar */
+html.theme-projector [class*="bg-blue-500/15"] {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+  color: #1e3a8a;
+}
+
+html.theme-projector [class*="bg-amber-500/15"] {
+  background-color: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+html.theme-projector [class*="bg-rose-500/15"] {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+/* Clinical Alerts, DICOM Errors, and Success Logs */
+html.theme-projector [class*="bg-rose-950"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="bg-rose-500/20"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+html.theme-projector [class*="bg-rose-600"] {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+html.theme-projector [class*="text-rose-100"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-rose-200"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-rose-300"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-rose-400"]:not(.keep-dark):not(.keep-dark *) {
+  color: #991b1b;
+}
+
+html.theme-projector [class*="bg-emerald-950"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="bg-emerald-500/15"]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+html.theme-projector [class*="text-emerald-100"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-emerald-200"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-emerald-300"]:not(.keep-dark):not(.keep-dark *),
+html.theme-projector [class*="text-emerald-400"]:not(.keep-dark):not(.keep-dark *) {
+  color: #065f46;
+}
+
+html.theme-projector [class*="text-blue-300"]:not(.keep-dark):not(.keep-dark *) {
+  color: #1d4ed8;
+}
+
+html.theme-projector [class*="text-amber-300"]:not(.keep-dark):not(.keep-dark *) {
+  color: #b45309;
+}
+
+/* Keep icons inside keep-dark boxes crisp white */
+html.theme-projector .keep-dark [class*="text-white"] {
+  color: #ffffff;
 }

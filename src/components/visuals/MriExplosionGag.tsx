@@ -64,7 +64,7 @@ export const MriExplosionGag: React.FC<{
 
   return createPortal(
     <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <div className={`relative w-full max-w-3xl rounded-2xl border-2 border-rose-500/60 bg-slate-950 overflow-hidden shadow-2xl ${phase === 'boom' ? 'mri-screen-shake' : ''}`}>
+      <div className={`keep-dark relative w-full max-w-3xl rounded-2xl border-2 border-rose-500/60 bg-slate-950 overflow-hidden shadow-2xl ${phase === 'boom' ? 'mri-screen-shake' : ''}`}>
         <svg viewBox="0 0 640 360" className="w-full h-auto block">
           <defs>
             <linearGradient id="mriWall" x1="0" y1="0" x2="0" y2="1">
@@ -254,7 +254,7 @@ export const MriExplosionGag: React.FC<{
               }}
             />
             <div className="font-extrabold text-rose-300 text-sm">
-              💥 {nl ? 'Incidentmelding — Never Event' : 'Incident Report — Never Event'}
+              💥 {nl ? 'Incidentmelding: Never Event' : 'Incident Report: Never Event'}
             </div>
             <div className="font-mono text-[11px] leading-relaxed">
               <div>PID-5: {patientName}</div>
@@ -278,7 +278,7 @@ export const MriExplosionGag: React.FC<{
               onClick={onRewind}
               className="mt-1 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold cursor-pointer"
             >
-              ⏪ {nl ? 'Terugspoelen — dit is nooit gebeurd' : 'Rewind — this never happened'}
+              ⏪ {nl ? 'Terugspoelen: dit is nooit gebeurd' : 'Rewind: this never happened'}
             </button>
           </div>
         )}

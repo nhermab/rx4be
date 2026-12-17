@@ -213,8 +213,8 @@ export function buildSteps(state: GlobalState): StepDefinition[] {
       continuityCallout: {
         categories: ['order'],
         text: {
-          nl: `AccessionNumber ${clinical.rxAccession} uit de ORM-order wordt via C-FIND automatisch in DICOM tag (0008,0050) gebrand — nul manuele typefouten.`,
-          en: `AccessionNumber ${clinical.rxAccession} from the ORM order is pulled via C-FIND and burned straight into DICOM tag (0008,0050) — zero manual typing.`,
+          nl: `AccessionNumber ${clinical.rxAccession} uit de ORM-order wordt via C-FIND automatisch in DICOM tag (0008,0050) gebrand: nul manuele typefouten.`,
+          en: `AccessionNumber ${clinical.rxAccession} from the ORM order is pulled via C-FIND and burned straight into DICOM tag (0008,0050): zero manual typing.`,
         },
       },
       requiredTriggers: ['cfind_mwl', 'cstore_rx'],
@@ -450,8 +450,8 @@ export function buildSteps(state: GlobalState): StepDefinition[] {
       },
       shortTitle: { nl: 'Eindverslag & Recap', en: 'Final Report & Recap' },
       locationLabel: {
-        nl: 'Thuis — Volledige Journey Afgerond',
-        en: 'Home — Complete Journey Finished',
+        nl: 'Thuis: Volledige Journey Afgerond',
+        en: 'Home: Complete Journey Finished',
       },
       patientNode: 'home_living',
       narrative: {

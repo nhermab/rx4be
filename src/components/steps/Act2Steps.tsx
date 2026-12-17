@@ -131,7 +131,7 @@ export const Step3RxChallenge: React.FC = () => {
         <div className="flex items-center justify-between">
           <span className="font-mono font-bold text-slate-200 flex items-center gap-1.5">
             <Server className="w-4 h-4 text-slate-400" />
-            RX Room 2 — DICOM Service Console
+            RX Room 2: DICOM Service Console
           </span>
           <span
             className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${
@@ -303,8 +303,8 @@ export const Step4RxAcquire: React.FC = () => {
                 <tr>
                   <td colSpan={5} className="px-3 py-4 text-center text-slate-500">
                     {lang === 'nl'
-                      ? 'Werklijst leeg — klik op "Vernieuw Werklijst (C-FIND)".'
-                      : 'Worklist empty — click "Refresh Worklist (C-FIND)".'}
+                      ? 'Werklijst leeg: klik op "Vernieuw Werklijst (C-FIND)".'
+                      : 'Worklist empty: click "Refresh Worklist (C-FIND)".'}
                   </td>
                 </tr>
               ) : (
@@ -445,7 +445,7 @@ export const Step5RadiologistReport: React.FC = () => {
       <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-col justify-between gap-2.5 text-xs">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-slate-200">RIS on Web — {state.staff.radiologist}</span>
+            <span className="font-bold text-slate-200">RIS on Web - {state.staff.radiologist}</span>
             <ContinuityValue category="order" className="font-mono text-[10px]">
               {state.clinical.rxAccession}
             </ContinuityValue>

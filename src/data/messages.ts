@@ -491,7 +491,7 @@ Called-AE-Title  : UZL_RIS_MWL
 Remote-Endpoint  : 10.42.10.20:104
 Abstract-Syntax  : 1.2.840.10008.1.1 (Verification SOP Class)
 Message-ID       : 101
-Status           : 0x0000 (Success — Association Accepted)`,
+Status           : 0x0000 (Success - Association Accepted)`,
           annotations: [
             {
               id: 's3-mwl-called',
@@ -548,7 +548,7 @@ Called-AE-Title  : UZL_PACS_SCP
 Remote-Endpoint  : 10.42.10.50:11112
 Abstract-Syntax  : 1.2.840.10008.1.1 (Verification SOP Class)
 Message-ID       : 102
-Status           : 0x0000 (Success — PACS Ready for C-STORE)`,
+Status           : 0x0000 (Success - PACS Ready for C-STORE)`,
           annotations: [
             {
               id: 's3-pacs-ae',
@@ -1046,7 +1046,7 @@ Modality: DX (2 Instances Streamed)`,
           toLabel: `${hosp2} EMR`,
           timestamp: '2026-12-16 12:19:40',
           summary: {
-            nl: 'Troponine-I sterk verhoogd (184 ng/L) — aanwijzing voor myocardprikkeling',
+            nl: 'Troponine-I sterk verhoogd (184 ng/L): aanwijzing voor myocardprikkeling',
             en: 'Troponin-I critically elevated (184 ng/L) indicating myocardial irritation',
           },
           continuityTags: ['identity', 'alert'],
@@ -1207,7 +1207,7 @@ Transfer-Syntax  : 1.2.840.10008.1.2.4.102 (MPEG-4 AVC/H.264 High Profile)
 (0020,000D) [UI] StudyInstanceUID    = ${clinical.orStudyUid}
 (0008,0060) [CS] Modality            = ES
 (0008,1030) [LO] StudyDescription    = Removal Metallic Foreign Body Heart (${staff.cardiacSurgeon})
-Status           : 0x0000 (Success — Video Stream Archived)`,
+Status           : 0x0000 (Success - Video Stream Archived)`,
           annotations: [
             {
               id: 's8-ts',
@@ -1232,8 +1232,8 @@ Status           : 0x0000 (Success — Video Stream Archived)`,
               value: clinical.orStudyUid,
               continuity: 'order',
               description: {
-                nl: 'Unieke UID van de OK-video — deze video bekijkt de patiënt thuis in Stap 10 via mynexuzhealth.',
-                en: 'Unique UID of the surgical video — streamed by the patient at home in Step 10.',
+                nl: 'Unieke UID van de OK-video: deze video bekijkt de patiënt thuis in Stap 10 via mynexuzhealth.',
+                en: 'Unique UID of the surgical video, streamed by the patient at home in Step 10.',
               },
               provenance: {
                 nl: 'Digital OR 4 Capture Box (Stap 8)',
@@ -1968,7 +1968,7 @@ SOP-Class-UID    : 1.2.840.10008.5.1.4.1.1.2 (CT Image Storage)
 (0008,0060) [CS] Modality            = CT
 (0008,0090) [PN] ReferringPhysician  = ${patient.gpName}
 (0008,1030) [LO] StudyDescription    = CT Knie Rechts (Veilig Alternatief)
-Status           : 0x0000 (Success — 180 Slices Stored)`,
+Status           : 0x0000 (Success - 180 Slices Stored)`,
           annotations: [
             {
               id: 's14-store-ref',

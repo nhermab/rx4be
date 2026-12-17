@@ -73,8 +73,8 @@ export const GAGS: Record<number, Gag> = {
     file: 'gag-08-surgeon-streamer.webp',
     emoji: ['🎮', '🔪', '🔴', '👍'],
     caption: {
-      nl: '"Vergeet niet te liken en subscriben, chat." — de chirurg, live vanuit OK 4.',
-      en: '"Don\'t forget to like and subscribe, chat." — the surgeon, live from OR 4.',
+      nl: '"Vergeet niet te liken en subscriben, chat." - de chirurg, live vanuit OK 4.',
+      en: '"Don\'t forget to like and subscribe, chat." - the surgeon, live from OR 4.',
     },
   },
   9: {
